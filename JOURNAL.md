@@ -27,9 +27,7 @@ Khởi động dự án — chọn được nhóm đề tài + shortlist 3 phư�
    - Validation cầu thị trường: Udemy n8n course có 55,000+ students; n8n vừa raise Series C định giá $2.5B.
    - Phân tích 4 buyer segment (SME owner / freelancer / ops exec / L&D corporate).
 
-4. **Khởi tạo GitHub repo cá nhân (nháp)** — `lucasaivn/ai20k-team49` (public).
-
-5. **Setup repo official `C2-App-009`:**
+4. **Setup repo official `C2-App-009`:**
    - Clone về máy, chạy `setup_hooks.ps1` thành công (pre-push hook đã cài).
    - Tạo `.env` từ `.env.example` với AI_LOG_SERVER + API_KEY chương trình cung cấp.
    - Migrate README chi tiết sang repo official.

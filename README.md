@@ -1,7 +1,7 @@
 # 🤖 Team 9 — AI20K Build Cohort 2
 
 > **Chương trình:** Gen AI Engineer — VinUni × Vingroup (AI20K Cohort 2)
-> **Team:** 49
+> **Team:** 9
 > **Mã đề ưu tiên (candidate):** AI20K-089 — *đang shortlist, chốt cuối Sprint 1*
 > **Lĩnh vực:** AI Literacy — AI Automation Learning
 > **Tech Stack (định hướng):** LLM + Code (n8n, API integration, RAG)
@@ -24,7 +24,8 @@
 
 | | |
 |---|---|
-| **Team** | 49 |
+| **Team** | 9 |
+| **Thành viên** | minhhai203, Tuancoolboy, lucasaivn |
 | **Chương trình** | AI20K Build Phase — Cohort 2 |
 | **Repo official** | `AI20K-Build-Cohort-2/C2-App-009` |
 | **Mã đề ưu tiên** | AI20K-089 *(candidate, chưa chốt chính thức)* |
