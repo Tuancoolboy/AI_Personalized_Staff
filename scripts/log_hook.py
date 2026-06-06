@@ -9,15 +9,68 @@ import sys
 import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from typing import Optional
 
 VN_TZ = timezone(timedelta(hours=7))
 
 
-def git(cmd):
+def load_env_file(path: Path = Path(".env")) -> None:
+    """Load hook env settings without requiring python-dotenv."""
+    if not path.exists():
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+
+
+def git(args):
     try:
-        return subprocess.check_output(cmd, shell=True, text=True, stderr=subprocess.DEVNULL).strip()
+        return subprocess.check_output(
+            ["git", *args],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
     except Exception:
         return ""
+
+
+def first_text(*values) -> str:
+    """Return the first useful text from common hook payload shapes."""
+    for value in values:
+        if isinstance(value, str) and value.strip():
+            return value
+        if isinstance(value, list):
+            parts = [item for item in value if isinstance(item, str) and item.strip()]
+            if parts:
+                return "\n".join(parts)
+        if isinstance(value, dict):
+            nested = first_text(
+                value.get("text"),
+                value.get("content"),
+                value.get("message"),
+                value.get("prompt"),
+                value.get("input"),
+            )
+            if nested:
+                return nested
+    return ""
+
+
+def event_name(data: dict) -> str:
+    return first_text(
+        data.get("hook_event_name"),
+        data.get("event"),
+        data.get("event_name"),
+        data.get("hookEventName"),
+        data.get("type"),
+    )
 
 
 def detect_tool(data: dict) -> str:
@@ -37,9 +90,10 @@ def detect_tool(data: dict) -> str:
     # Heuristics
     if "transcript_path" in data:
         return "codex"
-    if data.get("hook_event_name", "").startswith(("Before", "After", "Session", "Pre", "Notification")):
+    event = event_name(data)
+    if event.startswith(("Before", "After", "Session", "Pre", "Notification")):
         return "gemini"
-    if data.get("hook_event_name", "")[0:1].islower():
+    if event[0:1].islower():
         # camelCase event names → Cursor or Copilot
         if "workspace_roots" in data:
             return "cursor"
@@ -50,16 +104,20 @@ def detect_tool(data: dict) -> str:
     return "unknown"
 
 
-def normalize(data: dict, tool: str) -> dict | None:
+def normalize(data: dict, tool: str) -> Optional[dict]:
     """Normalize tool-specific payload to common log entry."""
-    event = data.get("hook_event_name") or data.get("event", "")
+    event = event_name(data)
     ts = datetime.now(VN_TZ).isoformat()
 
     # Resolve repo from git origin. When cwd is not a git working tree (or
     # origin isn't set), skip the event entirely — these entries can't be
     # tied back to a team on the server and would just clutter the pending
     # queue forever.
-    origin = git("git remote get-url origin")
+    root = git(["rev-parse", "--show-toplevel"])
+    if root:
+        os.chdir(root)
+
+    origin = git(["remote", "get-url", "origin"])
     if not origin:
         return None
     repo = origin.rstrip("/").split("/")[-1]
@@ -72,21 +130,29 @@ def normalize(data: dict, tool: str) -> dict | None:
         "event": event,
         "session_id": (
             data.get("session_id") or
+            data.get("sessionId") or
             data.get("conversation_id") or
+            data.get("conversationId") or
             data.get("generation_id") or ""
         ),
         "model": data.get("model", ""),
         "repo": repo,
-        "branch": git("git rev-parse --abbrev-ref HEAD"),
-        "commit": git("git rev-parse --short HEAD"),
-        "student": git("git config user.email"),
+        "branch": git(["rev-parse", "--abbrev-ref", "HEAD"]),
+        "commit": git(["rev-parse", "--short", "HEAD"]),
+        "student": git(["config", "user.email"]),
     }
 
     if tool == "claude":
         prompt = ""
         # UserPromptSubmit: prompt is at top level
         if event == "UserPromptSubmit":
-            prompt = data.get("prompt", "")[:1000]
+            prompt = first_text(
+                data.get("prompt"),
+                data.get("user_prompt"),
+                data.get("userPrompt"),
+                data.get("input"),
+                data.get("message"),
+            )[:1000]
         # PostToolUse: extract from tool_input
         elif isinstance(data.get("tool_input"), dict):
             prompt = data["tool_input"].get("prompt") or data["tool_input"].get("content") or ""
@@ -121,9 +187,16 @@ def normalize(data: dict, tool: str) -> dict | None:
             base.update({"prompt": prompt, "response_summary": answer})
 
     elif tool == "codex":
+        prompt = first_text(
+            data.get("prompt"),
+            data.get("user_prompt"),
+            data.get("userPrompt"),
+            data.get("input"),
+            data.get("message"),
+        )[:1000]
         base.update({
-            "prompt": data.get("prompt", "")[:1000],
-            "turn_id": data.get("turn_id", ""),
+            "prompt": prompt,
+            "turn_id": data.get("turn_id") or data.get("turnId") or "",
             "transcript_path": data.get("transcript_path", ""),
         })
 
@@ -156,6 +229,8 @@ def normalize(data: dict, tool: str) -> dict | None:
 
 
 def main():
+    load_env_file()
+
     # Read stdin as UTF-8 explicitly. On Windows, sys.stdin defaults to the
     # system code page (e.g. cp1252), which corrupts non-Latin1 prompts
     # (Vietnamese, CJK, emoji) into mojibake. The hook payload is always UTF-8.
