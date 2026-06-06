@@ -23,7 +23,44 @@ try:
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
-    pass
+    def _parse_env_line(line: str) -> tuple[str, str] | None:
+        """Parse a simple KEY=VALUE .env line, including quoted values.
+
+        This intentionally supports only the dotenv subset used by the hook
+        setup, but handles blank/malformed lines and inline comments without
+        corrupting values that contain `#` inside quotes.
+        """
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            return None
+
+        key, value = line.split("=", 1)
+        key = key.strip()
+        if not key:
+            return None
+
+        value = value.strip()
+        if len(value) >= 2 and value[0] in ("'", '"') and value[-1] == value[0]:
+            return key, value[1:-1]
+
+        value = value.split(" #", 1)[0].strip()
+        return key, value
+
+
+    def _load_env_file(path: Path = Path(".env")) -> None:
+        """Small .env fallback for hook Python installs without python-dotenv."""
+        if not path.exists():
+            return
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                parsed = _parse_env_line(line)
+                if not parsed:
+                    continue
+                key, value = parsed
+                if key and key not in os.environ:
+                    os.environ[key] = value
+
+    _load_env_file()
 
 SERVER_URL = os.environ.get("AI_LOG_SERVER", "")
 API_KEY = os.environ.get("AI_LOG_API_KEY", "")

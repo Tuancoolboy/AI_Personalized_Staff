@@ -1,86 +1,118 @@
 # JOURNAL — Team 9
 
-> Weekly learning journal. **Update bắt buộc trước mỗi PR.**
+> Weekly learning journal. Update bắt buộc trước mỗi PR.
 > Format mỗi entry: features đã ship, AI tool đã dùng, vấn đề khó nhất tuần, plan tuần tới.
 
 ---
 
-## Sprint 0 — Tuần khởi động (24/05/2026 – 31/05/2026)
+## Sprint 0 — Tuần khởi động (24/05/2026 - 31/05/2026)
 
-### 🎯 Mục tiêu tuần
-Khởi động dự án — chọn được nhóm đề tài + shortlist 3 phương án ứng cử + nghiên cứu thị trường + setup hạ tầng GitHub.
+### Mục tiêu tuần
 
-### ✅ Đã hoàn thành (shipped)
+Khởi động dự án: chọn nhóm đề tài, shortlist hướng sản phẩm, nghiên cứu ban đầu và setup hạ tầng GitHub.
 
-1. **Rà soát ngân hàng đề 250 đề tài × 10 nhóm lĩnh vực.**
-   - Loại 8/10 nhóm sớm vì thiếu domain knowledge (y tế, bảo mật, robotics, BĐS, vận tải…).
-   - Khoanh vùng nhóm AI Literacy (081–091) làm nhóm chính.
+### Đã hoàn thành
 
-2. **Shortlist 3 phương án trong nhóm AI Literacy:**
-   - AI20K-084 (Competency Assessment) — backup
-   - AI20K-086 (Use Case Discovery) — backup
-   - AI20K-089 (AI Automation Learning) — **candidate ưu tiên**
+1. Rà soát ngân hàng đề và chọn nhóm **AI Literacy (081-091)**.
+2. Shortlist các hướng ban đầu trong nhóm AI Literacy:
+   - AI20K-084 — Competency Assessment
+   - AI20K-086 — Use Case Discovery
+   - AI20K-089 — AI Automation Learning
+3. Setup repo official `C2-App-009`.
+4. Cài AI logging hook và khởi tạo bộ tài liệu `README.md`, `JOURNAL.md`, `WORKLOG.md`.
 
-3. **Nghiên cứu thị trường có dẫn chứng (cho AI20K-089):**
-   - Market size global no-code AI: $4.28–6.56B (2024) → $44–75B (2033), CAGR 30–38%.
-   - Insight VN: 62% SME muốn đào tạo AI nhưng chỉ 15% có người làm — **gap rõ ràng**.
-   - Validation cầu thị trường: Udemy n8n course có 55,000+ students; n8n vừa raise Series C định giá $2.5B.
-   - Phân tích 4 buyer segment (SME owner / freelancer / ops exec / L&D corporate).
+### Ghi chú quan trọng
 
-4. **Setup repo official `C2-App-009`:**
-   - Clone về máy, chạy `setup_hooks.ps1` thành công (pre-push hook đã cài).
-   - Tạo `.env` từ `.env.example` với AI_LOG_SERVER + API_KEY chương trình cung cấp.
-   - Migrate README chi tiết sang repo official.
-   - Khởi tạo JOURNAL.md + WORKLOG.md (file này).
+Tại Sprint 0, AI20K-089 từng là candidate ưu tiên ban đầu vì demo automation workflow có vẻ thuyết phục. Tuy nhiên đây chưa phải quyết định cuối. Quyết định chính thức được chốt sau đó vào ngày 04/06/2026.
 
-### 🤖 AI tools đã dùng tuần này
+### AI tools đã dùng
 
-| Tool | Mục đích | Đánh giá hiệu quả |
+| Tool | Mục đích | Ghi chú |
 |---|---|---|
-| **Claude Code (Sonnet 4.7)** | Phân tích 250 đề, lọc xuống 3 phương án, soạn README, market research với citation | Cực hiệu quả — tiết kiệm ~3 buổi research nếu làm tay. Đặc biệt tốt ở khâu phân tích pros/cons có hệ thống và format output thành bảng |
-| **ChatGPT (web)** | Hỏi nhanh về thị trường no-code, đối chiếu chéo số liệu | Phù hợp khi cần answer nhanh, nhưng số liệu cần check lại từ nguồn gốc |
+| Claude Code | Phân tích đề, soạn tài liệu, tổ chức decision log | Hiệu quả khi có context và tiêu chí rõ |
+| ChatGPT | Đối chiếu nhanh ý tưởng và market framing | Cần kiểm tra lại số liệu/claim quan trọng |
 
-**Bài học về cách dùng AI hiệu quả tuần này:**
-- Khi đưa AI việc "phân tích 3 phương án", phải cho đầy đủ context (background team, tiêu chí đánh giá, ràng buộc) thì output mới sắc — nếu chỉ nói "phân tích pros/cons" sẽ ra danh sách generic.
-- Phân chia task lớn thành các bước nhỏ giúp AI làm sâu hơn từng bước thay vì làm rộng nhưng nông.
+### Bài học tuần
 
-### 🔥 Vấn đề khó nhất tuần — và cách giải
+- Không nên xem shortlist ban đầu là quyết định cuối.
+- Với dự án build ngắn, scope kỹ thuật phải được cân nhắc ngang với độ hấp dẫn khi demo.
+- Decision log nên giữ lại lịch sử thay đổi hướng thay vì rewrite toàn bộ.
 
-**Vấn đề:** Trong nhóm AI Literacy có 11 đề (081–091), khó phân biệt vì cùng lĩnh vực và tên gần giống nhau. Đọc đề thô không đủ để chọn.
+---
 
-**Cách giải:**
-1. Xây 3 tiêu chí filter cứng (thực chiến / B2B value / team advantage) → loại được 8 đề ngay.
-2. Với 3 đề còn lại, không chọn theo gut feel mà **viết pros/cons có cấu trúc** rồi so sánh.
-3. Đặc biệt cho từng phương án, hỏi câu kiểm tra: *"Nếu chọn đề này, demo cuối kỳ sẽ trông thế nào? Demo đó có thuyết phục không?"* — giúp loại được những đề khó demo.
+## Sprint 1 — Chốt đề và lập kế hoạch (01/06/2026 - 08/06/2026)
 
-**Kết quả:** Có được lý do giải thích được tại sao ưu tiên 089, không phải "vì nó hay" mà vì có ràng buộc demo + market validation rõ ràng.
+### 04/06/2026 — Chốt đề tài
 
-### 🔁 Nếu làm lại tuần này, sẽ làm khác chỗ nào?
+Team chốt đề tài chính thức:
 
-- **Đặt deadline cứng cho khâu lọc đề** (3 giờ thay vì kéo dài cả ngày). Việc lọc đề có "diminishing return" — sau 3 tiếng ra 3 phương án thì dừng lại analysis paralysis.
-- **Phỏng vấn ít nhất 1 user thực ngay tuần này**, đừng đợi đến Sprint 1. Có 1 cuộc phỏng vấn 30 phút với chủ SME bất kỳ sẽ thay đổi cách team đánh giá 3 phương án.
-- **Setup repo official sớm hơn**, không tạo repo cá nhân trước. Đỡ phải migrate.
+> **AI20K-083 — AI Trợ Lý Phổ Cập Kiến Thức AI Nền Tảng Cho Nhân Viên**
 
-### 📅 Plan tuần tới — Sprint 1
+### Cơ sở quyết định
 
-| Việc | Người làm | Deadline |
-|---|---|---|
-| Phỏng vấn 3–5 SME owner / freelancer về pain point AI automation | TBD | Hết tuần |
-| Validate giả định kỹ thuật: sandbox workflow có khả thi không? (POC nhỏ) | TBD | T4 |
-| **Quyết định chính thức: chốt 089 hoặc đổi sang 086/084** | Cả team | T5 |
-| Vẽ user journey map cho 2 persona chính | TBD | T6 |
-| Wireframe lo-fi cho 3 screen quan trọng nhất | TBD | T7 |
-| Chốt tech stack chính thức | Cả team | CN |
+Tài liệu "Dự án 1 - AI Trợ Lý Phổ Cập Kiến Thức AI Nền Tảng Cho Nhân Viên" xác định rõ:
 
-### 📊 Metrics tuần này
-
-| Chỉ số | Giá trị |
+| Thành phần | Nội dung |
 |---|---|
-| Số giờ team đã làm | TBD (chưa có timesheet) |
-| Số đề đã review | 250 |
-| Số phương án shortlist | 3 |
-| Số nguồn tham khảo (market research) | 9 |
-| Số PR đã merge | 1 (initial setup) |
+| Khách hàng | Nhân viên tại doanh nghiệp 10-200 người, nhiều phòng ban, không cần nền tảng kỹ thuật |
+| Vấn đề | Muốn dùng AI nhưng không biết bắt đầu, không biết dùng đúng và tránh rủi ro |
+| Kết quả | Hiểu AI hỗ trợ công việc ở đâu, áp dụng được trong tuần đầu |
+| Cách tiếp cận | Web app có lộ trình học cá nhân hóa theo vai trò, AI tutor, bài kiểm tra tình huống |
+| Giá dự kiến | 300.000 VNĐ/user/tháng hoặc 2.000.000 VNĐ/tháng cho 10 users |
+
+### Top 3 tính năng phải có
+
+1. Lộ trình học cá nhân hóa theo vai trò.
+2. Trợ lý AI trong web app giải thích bằng ví dụ đúng công việc.
+3. Bài kiểm tra tình huống thực tế và dashboard tiến bộ toàn đội.
+
+### 05/06/2026 — Chốt kế hoạch làm việc
+
+Team thống nhất kế hoạch triển khai:
+
+| Task | Owner tạm thời | Deadline | Artifact |
+|---|---|---|---|
+| Persona + user journey | Lucas | 07/06 | `docs/user-journey.md` |
+| Lesson/content outline | Tuancoolboy | 07/06 | `docs/content-outline.md` |
+| Wireframe notes | Tuancoolboy | 07/06 | `docs/wireframe-notes.md` |
+| Data model + AI flow | minhhai203 | 07/06 | `docs/data-and-ai-flow.md` |
+| Tech stack decision | minhhai203 | 07/06 | `docs/tech-stack.md` |
+| Demo plan | Cả team | 08/06 | `docs/demo-plan.md` |
+
+### 06/06/2026 — Cập nhật documentation
+
+Mục tiêu trong ngày:
+
+- Cập nhật `README.md` theo đề tài AI20K-083.
+- Cập nhật `WORKLOG.md` để ghi rõ quyết định ngày 04/06 và kế hoạch ngày 05/06.
+- Cập nhật `JOURNAL.md` theo flow từng ngày.
+- Thêm tài liệu tóm tắt trong `docs/` để team mới đọc nhanh.
+
+### Đã hoàn thành trong Sprint 1
+
+1. Chốt đề tài chính thức AI20K-083 ngày 04/06/2026.
+2. Chốt feature/MVP scope và track làm việc ngày 05/06/2026.
+3. Cập nhật docs ngày 06/06/2026 để phản ánh đúng flow quyết định, không rewrite lịch sử Sprint 0.
+
+### AI tools đã dùng
+
+| Tool | Mục đích | Ghi chú |
+|---|---|---|
+| Codex | Đọc tài liệu `.docx`, cập nhật README/JOURNAL/WORKLOG/docs theo timeline | Hữu ích cho việc giữ consistency giữa nhiều file |
+| Subagents | Review chéo từ góc giám khảo và dev teammate | Bắt được thiếu audit trail, action plan và DoD |
+
+### Vấn đề khó nhất
+
+Khó nhất là cập nhật từ AI20K-089 sang AI20K-083 mà không làm docs giống như team đã chọn 083 ngay từ đầu. Cách xử lý là giữ lại mốc Sprint 0, đánh dấu quyết định cũ là `Superseded`, rồi thêm mốc 04/06 giải thích vì sao 083 thắng shortlist cũ.
+
+### Plan tiếp theo
+
+| Ngày | Mục tiêu |
+|---|---|
+| 07/06 | Hoàn thiện user journey, wireframe và data model |
+| 07/06 | Chốt tech stack trước khi scaffold |
+| 08/06 | Scaffold code MVP |
+| Sprint 2 | Build core flow: login, onboarding, learning path, lesson, tutor, quiz, dashboard |
 
 ---
 
