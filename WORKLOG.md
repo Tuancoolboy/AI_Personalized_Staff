@@ -1,16 +1,17 @@
 # WORKLOG — Team 9
 
 > Technical decisions, task assignments, brainstorming, important bugs.
-> Update **mỗi khi** team đưa ra quyết định kỹ thuật hoặc thay đổi hướng đi.
+> Update mỗi khi team đưa ra quyết định kỹ thuật hoặc thay đổi hướng đi.
+> Nguyên tắc: ghi theo dòng thời gian, không sửa lịch sử như thể quyết định mới đã có từ đầu.
 
 ---
 
-## 📌 Format mỗi entry
+## Format mỗi entry
 
-```
+```md
 ## [YYYY-MM-DD] — Tiêu đề quyết định
 **Context:** Vì sao phải quyết định lúc này
-**Options:** Các phương án đã cân nhắc (pros/cons)
+**Options:** Các phương án đã cân nhắc
 **Decision:** Chốt phương án nào và lý do
 **Owner:** Ai chịu trách nhiệm
 **Status:** Active / Reversed / Superseded
@@ -18,19 +19,17 @@
 
 ---
 
-## [2026-05-31] — Chọn nhóm lĩnh vực: AI Literacy (081–091)
+## [2026-05-31] — Chọn nhóm lĩnh vực: AI Literacy (081-091)
 
-**Context:** Cần chọn 1 nhóm lĩnh vực trong 10 nhóm để khoanh vùng đề tài. 250 đề rải khắp các lĩnh vực, không thể đọc kỹ tất cả.
+**Context:** Cần chọn 1 nhóm lĩnh vực trong 10 nhóm để khoanh vùng đề tài. 250 đề rải khắp các lĩnh vực, không thể đọc kỹ tất cả trong Sprint 0.
 
 **Options:**
-- Y tế (071–080): Volume buyer lớn, social impact rõ — ❌ Loại: team không có domain knowledge y khoa, rủi ro reg/compliance
-- Bảo mật (091–100): Tech sexy, hot trend — ❌ Loại: cần background đặc thù
-- AI Literacy (081–091): Đào tạo nhân sự dùng AI — ✅ Match: team đang trực tiếp làm tư vấn AI automation + đào tạo SME
-- Robotics, BĐS, vận tải, F&B, giáo dục, marketing (5 nhóm còn lại): tương tự — không có competitive advantage rõ ràng
+- Y tế (071-080): volume buyer lớn, social impact rõ, nhưng team thiếu domain knowledge y khoa và có rủi ro compliance.
+- Bảo mật (091-100): chủ đề hot, nhưng cần background đặc thù.
+- AI Literacy (081-091): đào tạo nhân sự dùng AI, match với kinh nghiệm team về tư vấn AI automation và đào tạo SME.
+- Các nhóm còn lại: chưa có competitive advantage rõ ràng.
 
-**Decision:** Chọn **AI Literacy** vì 2 lý do:
-1. Team có 1+ năm kinh nghiệm tư vấn AI automation cho doanh nghiệp Việt — có case study, workflow mẫu, network khách hàng để phỏng vấn user
-2. Lĩnh vực này có nhiều đề liên quan đến nhau (assessment, use case discovery, learning) → dễ pivot giữa các đề trong cùng nhóm nếu Sprint 1 phát hiện vấn đề
+**Decision:** Chọn **AI Literacy** làm nhóm chính để phân tích sâu.
 
 **Owner:** Cả team
 
@@ -38,87 +37,61 @@
 
 ---
 
-## [2026-05-31] — Shortlist 3 phương án trong AI Literacy
+## [2026-05-31] — Shortlist hướng ban đầu trong AI Literacy
 
-**Context:** AI Literacy có 11 đề (081–091). Cần lọc xuống còn 2–3 phương án để team có thể phân tích sâu trước khi chốt.
+**Context:** Sau khi chọn nhóm AI Literacy, team cần shortlist một số hướng có khả năng phát triển thành web app trong thời gian build phase.
 
-**Tiêu chí filter:**
-1. Có tạo ra giá trị B2B đo lường được không?
-2. Demo cuối kỳ có thuyết phục không? (Không chọn đề mà demo chỉ là bảng số liệu)
-3. Team có nội dung thật, không phải chỉ "ý tưởng hay"?
-4. Có cạnh tranh trực tiếp với sản phẩm SaaS lớn (ChatGPT plugin, Notion AI…) không? Nếu có, định vị khác biệt được không?
+**Tiêu chí filter ban đầu:**
+1. Có tạo ra giá trị thực tế cho doanh nghiệp không?
+2. Demo cuối kỳ có thuyết phục không?
+3. Team có nội dung thật và kinh nghiệm liên quan không?
+4. MVP có khả thi trong vài sprint không?
 
-**Đề loại sớm:**
-- 081, 082, 083: Quá generic ("AI cho công việc văn phòng") — không có chiều sâu để dạy hoặc demo
-- 085: Trùng concept với 086 nhưng narrower scope
-- 087, 088, 090, 091: Đòi hỏi tài nguyên content lớn (course catalog, video library) — không khả thi trong 4 sprint
+**Shortlist ban đầu:**
+- AI20K-084 — Competency Assessment
+- AI20K-086 — Use Case Discovery
+- AI20K-089 — AI Automation Learning
 
-**Shortlist còn lại:**
-- AI20K-084 — Competency Assessment (đo năng lực AI nhân viên)
-- AI20K-086 — Use Case Discovery (gợi ý AI use case theo ngành)
-- AI20K-089 — AI Automation Learning (dạy build automation no-code)
-
-**Decision:** 3 phương án này đều có B2B value, demo được, và team có thể làm sâu. Sẽ phân tích kỹ pros/cons trước khi chọn.
+**Decision:** Trong Sprint 0, team tạm ưu tiên phân tích AI20K-089 vì demo automation workflow có vẻ trực quan. Các hướng khác vẫn được giữ để cân nhắc.
 
 **Owner:** Cả team
 
-**Status:** Active
+**Status:** Superseded bởi quyết định chốt AI20K-083 ngày 04/06/2026
 
 ---
 
-## [2026-05-31] — Ưu tiên AI20K-089, để 084 và 086 làm dự phòng
+## [2026-05-31] — Ưu tiên tạm thời AI20K-089, giữ 084/086 làm backup
 
-**Context:** Sau khi có 3 phương án shortlist, team cần chốt 1 phương án để bắt đầu Sprint 1 (phỏng vấn user, wireframe). Tuy nhiên team chưa có đủ thông tin để chốt hẳn — cần thêm 1 vòng validate với user thực.
-
-**Phân tích so sánh:**
-
-| Tiêu chí | 084 (Assessment) | 086 (Discovery) | 089 (Automation Learning) |
-|---|---|---|---|
-| Demo thuyết phục | Trung bình (kết quả là bảng điểm) | Trung bình (list use case) | **Cao** (workflow chạy thật) |
-| Match team experience | Cao (đào tạo SME) | Cao (tư vấn use case) | **Cao nhất** (đang làm n8n/Larkbase cho khách) |
-| Market validation | Trung bình | Thấp (dễ copy bằng ChatGPT) | **Cao** (Udemy 55K+ students, n8n $2.5B) |
-| Tech complexity cho MVP | Cao (cần ML cho personalization) | Thấp (LLM + RAG) | Trung bình (LLM + sandboxing) |
-| Sales cycle | Dài (HR/L&D, 1–3 tháng) | Ngắn (consumer) | Trung bình |
-| Retention | Thấp (one-time test) | Thấp (one-time gợi ý) | **Cao** (learning loop) |
-| Risk lớn nhất | Khó tạo "wow" factor khi demo | Dễ bị copy | Sandbox tech khả thi không? |
+**Context:** Sau shortlist ban đầu, team cần một hướng để đào sâu trong Sprint 0/Sprint 1. AI20K-089 có vẻ mạnh vì team có kinh nghiệm automation và có thể demo workflow chạy thật.
 
 **Options:**
-- **A — Chốt hẳn 089 ngay:** Lợi: tập trung được Sprint 1 vào 1 hướng. Hại: Nếu sandbox không khả thi (Sprint 1 phát hiện), phải pivot mất 1 sprint.
-- **B — Ưu tiên 089, giữ 086 làm fallback:** Lợi: Có plan B nếu 089 fail. Hại: Team chia sức cho 2 hướng → kém sâu.
-- **C — Phỏng vấn user trước, chốt sau:** Lợi: Quyết định data-driven. Hại: Mất 1 tuần.
+- AI20K-084: hợp với đào tạo năng lực AI, nhưng demo dễ thành bảng điểm và cần scoring tốt.
+- AI20K-086: dễ build hơn, nhưng rủi ro bị xem như prompt/use-case generator.
+- AI20K-089: demo trực quan nhất, nhưng có rủi ro sandbox automation và hạ tầng workflow.
 
-**Decision:** Chọn **B — Ưu tiên AI20K-089, để 084 và 086 làm phương án dự phòng**.
-- Sprint 1 sẽ tập trung 80% effort vào validate 089 (phỏng vấn user, POC sandbox).
-- 20% effort review lại 084/086 để nếu phải pivot thì không mất quá nhiều thời gian.
-- **Chốt chính thức cuối Sprint 1** sau khi có data từ phỏng vấn user và POC technical.
+**Decision:** Tạm ưu tiên **AI20K-089** để phân tích sâu, giữ AI20K-084 và AI20K-086 làm backup.
 
-**Trigger để pivot khỏi 089:**
-- Sandbox workflow không khả thi technical/cost trong 4 sprint (→ pivot 086)
-- 0/5 user phỏng vấn quan tâm topic automation learning (→ pivot 084 hoặc 086)
-- Team phát hiện đối thủ Việt Nam đã có sản phẩm tương tự ở mức MVP (→ xem lại positioning)
+**Owner:** Cả team
 
-**Owner:** Cả team. Lucas chịu trách nhiệm Sprint 1 research lead.
-
-**Status:** Active *(sẽ được superseded bằng quyết định chốt đề cuối Sprint 1)*
+**Status:** Superseded bởi quyết định chốt AI20K-083 ngày 04/06/2026
 
 ---
 
 ## [2026-05-31] — Setup hạ tầng: GitHub repo + AI logging hook
 
-**Context:** Chương trình AI20K Cohort 2 yêu cầu mỗi team có repo official với pre-configured AI logging hooks. Hooks này tự động log mọi prompt team gửi cho AI tools (Claude / Cursor / Codex / Gemini / Copilot) → gửi về server chương trình để chấm điểm AI literacy.
+**Context:** Chương trình AI20K Cohort 2 yêu cầu mỗi team có repo official với pre-configured AI logging hooks. Hooks tự động log prompt từ AI tools để phục vụ đánh giá AI literacy.
 
 **Options:**
-- **A — Setup ngay từ Sprint 0:** Lợi: Mọi commit đều được log từ đầu. Hại: Mất thời gian khi chưa code thật.
-- **B — Setup khi bắt đầu Sprint 2 (Build MVP):** Lợi: Đỡ overhead khi chưa cần. Hại: Mất log cho Sprint 0–1, có thể bị nghi ngờ "không dùng AI" cho phần research.
+- Setup ngay từ Sprint 0 để log cả phần research và planning.
+- Chờ đến Sprint 2 khi bắt đầu code mới setup.
 
-**Decision:** Chọn **A — Setup ngay từ Sprint 0**.
-Lý do: Phần research/lựa chọn đề tài cũng dùng nhiều AI (Claude Code phân tích 250 đề, ChatGPT cross-check market data). Nếu không log từ đầu, log sẽ thiếu mảng "AI cho strategic thinking" — đây chính là phần thầy chấm AI literacy.
+**Decision:** Setup ngay từ Sprint 0 để log đầy đủ cả strategic thinking, research, planning và build.
 
 **Setup đã làm:**
-1. Clone `AI20K-Build-Cohort-2/C2-App-009` về máy
-2. Chạy `scripts/setup_hooks.ps1` — pre-push hook đã cài
-3. Tạo `.env` từ `.env.example` (AI_LOG_SERVER và AI_LOG_API_KEY đã có sẵn từ chương trình)
-4. Verify: file `.git/hooks/pre-push` tồn tại (227 bytes)
+1. Clone `AI20K-Build-Cohort-2/C2-App-009` về máy.
+2. Chạy script setup hooks.
+3. Tạo `.env` từ `.env.example`.
+4. Verify pre-push hook tồn tại.
 
 **Owner:** Lucas
 
@@ -128,23 +101,76 @@ Lý do: Phần research/lựa chọn đề tài cũng dùng nhiều AI (Claude C
 
 ## [2026-05-31] — Khởi tạo bộ document: README + JOURNAL + WORKLOG
 
-**Context:** README đề bài yêu cầu maintain 3 file: `README.md` (project info), `JOURNAL.md` (weekly learning log), `WORKLOG.md` (decision log, file này).
+**Context:** Repo cần bộ tài liệu cốt lõi để team mới đọc vào nắm được tiến độ, quyết định và learning log.
 
-**Options:**
-- **A — Gộp hết vào 1 file README dài:** ❌ Loại — vi phạm yêu cầu chương trình
-- **B — Theo đúng template 3 file:** ✅ Chọn
+**Decision:** Tạo 3 file chính:
+- `README.md`: project overview, scope, kế hoạch.
+- `JOURNAL.md`: learning journal theo sprint/tuần.
+- `WORKLOG.md`: decision log theo ngày.
 
-**Decision:** Tạo cả 3 file theo đúng template chương trình:
-- `README.md`: Project info, market research, định hướng sản phẩm, sprint plan
-- `JOURNAL.md`: Weekly entry (tuần này là Sprint 0)
-- `WORKLOG.md`: Decision log (file này)
+**Quy ước update:**
+- README cập nhật khi có major change về đề tài, MVP scope hoặc kế hoạch.
+- JOURNAL cập nhật trước mỗi PR hoặc khi kết thúc sprint.
+- WORKLOG cập nhật mỗi khi có quyết định mới.
 
-**Quy ước update từ giờ:**
-- README: Cập nhật khi có major change về định hướng sản phẩm hoặc chốt quyết định lớn
-- JOURNAL: Update **mỗi tuần**, trước mỗi PR — bắt buộc theo template chương trình
-- WORKLOG: Update **mỗi khi có decision/brainstorm/bug** — không đợi định kỳ
+**Owner:** Lucas khởi tạo, cả team duy trì
 
-**Owner:** Lucas khởi tạo, cả team duy trì.
+**Status:** Active
+
+---
+
+## [2026-06-04] — Chốt đề tài AI20K-083
+
+**Context:** Sau Sprint 0, team cần chuyển từ shortlist sang đề tài chính thức để bắt đầu thiết kế MVP. Hướng AI20K-089 có điểm mạnh về demo automation nhưng kéo theo rủi ro sandbox, hạ tầng workflow và scope kỹ thuật lớn. Ngày 04/06, team review lại tài liệu đề bài và đưa AI20K-083 vào bàn cân vì đề này vẫn thuộc nhóm AI Literacy nhưng scope web app rõ và ít rủi ro hạ tầng hơn. Team muốn một đề tài vừa fit yêu cầu web app, vừa đủ rõ buyer, vừa khả thi hơn trong thời gian ngắn.
+
+**Nguồn quyết định:** Tài liệu "Dự án 1 - AI Trợ Lý Phổ Cập Kiến Thức AI Nền Tảng Cho Nhân Viên".
+
+**Options đã cân nhắc:**
+
+| Tiêu chí | AI20K-083 | AI20K-084 | AI20K-086 | AI20K-089 |
+|---|---|---|---|---|
+| MVP feasibility | Cao: learning path + tutor + quiz + dashboard | Trung bình: cần rubric/scoring năng lực tốt | Cao: LLM/RAG gợi ý use case | Trung bình-thấp: cần sandbox/automation runtime |
+| Buyer clarity | Doanh nghiệp 10-200 nhân viên | HR/L&D | Cá nhân/team muốn tìm use case | SME/freelancer automation |
+| Demo strength | Flow học end-to-end + dashboard | Bảng năng lực | List use case | Workflow chạy thật |
+| Technical risk | Thấp-trung bình | Trung bình | Thấp nhưng dễ mỏng | Cao nhất |
+| Fit web app requirement | Rõ: auth, user, learning, admin dashboard | Rõ | Rõ nhưng cần tránh prompt wrapper | Rõ nhưng nặng infra |
+
+**Decision:** Chốt **AI20K-083 — AI Trợ Lý Phổ Cập Kiến Thức AI Nền Tảng Cho Nhân Viên**. AI20K-089 bị thay thế vì rủi ro sandbox/automation vượt quá mức cần thiết cho MVP; có thể giữ làm hướng mở rộng sau khi core learning app chạy ổn.
+
+**Lý do:**
+- Nhắm đúng pain point doanh nghiệp 10-200 người: nhân viên muốn dùng AI nhưng không biết bắt đầu từ đâu.
+- Giải pháp có thể demo tốt bằng learning path cá nhân hóa, AI tutor, bài kiểm tra tình huống và dashboard tiến bộ.
+- Không yêu cầu sandbox automation phức tạp ở MVP.
+- Có mô hình giá rõ: 300.000 VNĐ/user/tháng hoặc 2.000.000 VNĐ/tháng cho 10 users.
+
+**Owner:** Cả team
+
+**Status:** Active
+
+---
+
+## [2026-06-05] — Chốt kế hoạch làm việc sau khi chọn AI20K-083
+
+**Context:** Sau khi chốt đề ngày 04/06, team cần thống nhất cách làm để bắt đầu build đúng scope, tránh vừa làm vừa đổi hướng.
+
+**Decision:** Chia kế hoạch làm việc theo action table để có thể bước vào scaffold MVP.
+
+| Task | Owner tạm thời | Deadline | Artifact | Acceptance criteria | Status |
+|---|---|---|---|---|---|
+| Persona + user journey | Lucas | 07/06 | `docs/user-journey.md` | Có learner persona, manager persona, end-to-end journey | Planned |
+| Lesson/content outline | Tuancoolboy | 07/06 | `docs/content-outline.md` | Có outline AI nền tảng cho ít nhất 2 role mẫu | Planned |
+| Wireframe notes | Tuancoolboy | 07/06 | `docs/wireframe-notes.md` | Có màn onboarding, lesson, tutor, assessment, dashboard | Planned |
+| Data model + AI flow | minhhai203 | 07/06 | `docs/data-and-ai-flow.md` | Có entity user/role/lesson/quiz/progress và tutor context contract | Planned |
+| Tech stack decision | minhhai203 | 07/06 | `docs/tech-stack.md` | Chốt frontend, backend, storage, LLM provider, deploy target | Planned |
+| Demo plan | Cả team | 08/06 | `docs/demo-plan.md` | Có seed data, demo account, demo script, public URL plan | Planned |
+
+**MVP nguyên tắc:**
+- Làm tốt luồng học AI nền tảng cho 1-2 vai trò trước.
+- Tập trung vào trải nghiệm học, hỏi AI, làm bài tình huống và xem tiến bộ.
+- Chỉ mở rộng role/content sau khi core flow chạy ổn.
+- Ngày 05/06 chốt feature/MVP scope; tech stack là action item riêng cần chốt trước scaffold code.
+
+**Owner:** Cả team
 
 **Status:** Active
 

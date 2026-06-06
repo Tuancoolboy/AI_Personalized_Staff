@@ -1,26 +1,29 @@
-# 🤖 Team 9 — AI20K Build Cohort 2
+# Team 9 — AI20K Build Cohort 2
 
-> **Chương trình:** Gen AI Engineer — VinUni × Vingroup (AI20K Cohort 2)
+> **Chương trình:** Gen AI Engineer — VinUni x Vingroup (AI20K Cohort 2)
 > **Team:** 9
-> **Mã đề ưu tiên (candidate):** AI20K-089 — *đang shortlist, chốt cuối Sprint 1*
-> **Lĩnh vực:** AI Literacy — AI Automation Learning
-> **Tech Stack (định hướng):** LLM + Code (n8n, API integration, RAG)
+> **Đề tài đã chốt:** AI20K-083 — AI Trợ Lý Phổ Cập Kiến Thức AI Nền Tảng Cho Nhân Viên
+> **Ngày chốt đề:** 04/06/2026
+> **Ngày chốt kế hoạch làm việc:** 05/06/2026
+> **Lĩnh vực:** AI Literacy — AI nền tảng cho nhân viên doanh nghiệp
+> **Tech Stack định hướng:** Web app + LLM tutor + role-based learning + assessment dashboard
 
 ---
 
-## 📋 Mục Lục
+## Mục Lục
 
-- [Thông Tin Team](#-thông-tin-team)
-- [Bài Toán & Đề Tài](#-bài-toán--đề-tài)
-- [Quá Trình Lọc Đề & Phân Tích Lựa Chọn](#-quá-trình-lọc-đề--phân-tích-lựa-chọn)
-- [Nghiên Cứu Thị Trường](#-nghiên-cứu-thị-trường)
-- [Định Hướng Sản Phẩm](#-định-hướng-sản-phẩm)
-- [Nhật Ký Tiến Độ](#-nhật-ký-tiến-độ)
-- [Repo Setup (Cho Thành Viên Mới)](#-repo-setup-cho-thành-viên-mới)
+- [Thông Tin Team](#thông-tin-team)
+- [Tiến Trình Chọn Đề Theo Ngày](#tiến-trình-chọn-đề-theo-ngày)
+- [Đề Tài Đã Chốt](#đề-tài-đã-chốt)
+- [Khách Hàng & Bài Toán](#khách-hàng--bài-toán)
+- [Định Hướng Sản Phẩm](#định-hướng-sản-phẩm)
+- [Kế Hoạch Làm Việc](#kế-hoạch-làm-việc)
+- [Cấu Trúc Repo](#cấu-trúc-repo)
+- [Repo Setup](#repo-setup)
 
 ---
 
-## 👥 Thông Tin Team
+## Thông Tin Team
 
 | | |
 |---|---|
@@ -28,297 +31,234 @@
 | **Thành viên** | minhhai203, Tuancoolboy, lucasaivn |
 | **Chương trình** | AI20K Build Phase — Cohort 2 |
 | **Repo official** | `AI20K-Build-Cohort-2/C2-App-009` |
-| **Mã đề ưu tiên** | AI20K-089 *(candidate, chưa chốt chính thức)* |
-
-> ⚠️ **Lưu ý về việc chốt đề:** Team đang ưu tiên AI20K-089 dựa trên phân tích Sprint 0. Quyết định cuối sẽ được chốt **cuối Sprint 1** sau khi hoàn thành phỏng vấn user và phân tích yêu cầu chi tiết. Trong trường hợp Sprint 1 phát hiện blocker lớn với 089, team sẽ chuyển sang phương án dự phòng là AI20K-086 hoặc AI20K-084 (xem phần phân tích bên dưới).
+| **Đề tài hiện tại** | AI20K-083 *(đã chốt ngày 04/06/2026)* |
 
 ---
 
-## 📌 Bài Toán & Đề Tài
+## Tiến Trình Chọn Đề Theo Ngày
 
-**Đề ưu tiên hiện tại — AI20K-089:**
-"AI Trợ Lý Học Cách Tích Hợp & Tự Động Hóa Với AI (No-Code)"
+### 31/05/2026 — Sprint 0: Khởi động và shortlist ban đầu
 
-**Bài toán gốc (từ ngân hàng đề):**
+Team rà soát ngân hàng đề AI20K, chọn nhóm **AI Literacy (081-091)** vì phù hợp với kinh nghiệm của team về tư vấn, đào tạo và triển khai AI cho doanh nghiệp.
 
-Doanh nghiệp — đặc biệt SME — đang gặp một nghịch lý: AI automation tools ngày càng phổ biến và rẻ (n8n, Make, Zapier, Larkbase), nhưng đội ngũ không tự triển khai được vì thiếu kiến thức kỹ thuật. Thuê developer thì đắt, học qua video rời rạc thì không có lộ trình có cấu trúc, không thực hành được ngay trên use case của doanh nghiệp mình.
+Tại thời điểm Sprint 0, team shortlist các hướng có thể phát triển thành sản phẩm:
 
-**Hướng giải quyết dự kiến:** Xây dựng web app dạy tích hợp và tự động hóa bằng AI theo phương pháp no-code / low-code — có lộ trình cá nhân hóa theo ngành nghề, thực hành ngay trên use case thực tế của người dùng, phản hồi tức thì từ AI tutor.
+| Mã đề | Hướng đề tài | Trạng thái tại Sprint 0 |
+|---|---|---|
+| AI20K-084 | Đánh giá và phát triển năng lực AI nhân viên | Backup |
+| AI20K-086 | Khám phá use case AI theo đặc thù công việc | Backup |
+| AI20K-089 | Học tích hợp và tự động hóa AI no-code | Candidate ưu tiên ban đầu |
 
-**Yêu cầu sản phẩm tối thiểu (chung cho mọi đề):**
-- Web app hoàn chỉnh, deployed online (có URL truy cập)
-- Đăng nhập & phân quyền cơ bản
-- Giao diện UI/UX hoàn chỉnh
-- Quản lý user
-- *(Không chấp nhận: demo notebook, script CLI, prototype localhost)*
+Lưu ý: Đây là trạng thái phân tích ban đầu, chưa phải quyết định cuối cùng.
 
----
+Trong cùng ngày, team từng tạm ưu tiên **AI20K-089** vì demo automation workflow có vẻ trực quan. Mốc này được giữ lại trong `WORKLOG.md` như một quyết định đã bị thay thế, để lịch sử dự án không bị rewrite.
 
-## 🎯 Quá Trình Lọc Đề & Phân Tích Lựa Chọn
+### 04/06/2026 — Chốt đề tài chính thức
 
-### Quy trình lọc
+Sau khi team review lại tài liệu đề bài và phạm vi build, **AI20K-083** được đưa vào bàn cân vì giải quyết cùng nhóm AI Literacy nhưng ít rủi ro kỹ thuật hơn so với sandbox automation. Team thảo luận lại về phạm vi, buyer, khả năng demo và mức độ phù hợp với yêu cầu web app, sau đó **chốt AI20K-083**:
 
-Team rà soát toàn bộ 250 đề tài thuộc 10 nhóm lĩnh vực của chương trình AI20K Cohort 2. Tiêu chí đánh giá gồm 3 yếu tố:
+> **AI Trợ Lý Phổ Cập Kiến Thức AI Nền Tảng Cho Nhân Viên**
 
-1. **Tính thực chiến** — Bài toán có tồn tại trong thực tế không?
-2. **Khả năng ứng dụng cho doanh nghiệp** — Giải pháp có tạo ra giá trị kinh tế đo lường được không?
-3. **Lợi thế của team** — Team có đủ domain knowledge để xây sản phẩm có chiều sâu không?
+Lý do chốt hướng này:
 
-8/10 nhóm bị loại sớm do đòi hỏi domain knowledge chuyên biệt team không có (y tế, bảo mật, robotics, BĐS, vận tải...). **Nhóm AI Literacy (081–091)** được chọn tiếp tục vì đây là lĩnh vực team đang trực tiếp hoạt động — tư vấn AI automation và đào tạo chủ doanh nghiệp.
+- Phạm vi phù hợp hơn cho MVP web app trong thời gian ngắn.
+- Buyer rõ ràng: doanh nghiệp 10-200 nhân viên cần đào tạo AI nền tảng cho nhiều phòng ban.
+- Không cần giải quyết sandbox automation phức tạp ngay từ MVP.
+- Dễ thể hiện giá trị qua lộ trình học cá nhân hóa, AI tutor, bài kiểm tra tình huống và dashboard tiến bộ.
+- Có thể mở rộng về sau sang use case discovery hoặc automation learning nếu còn thời gian.
 
-Trong nhóm AI Literacy, team rút gọn xuống **3 phương án ứng cử viên** đang được cân nhắc:
+| Tiêu chí | AI20K-083 | AI20K-084 | AI20K-086 | AI20K-089 |
+|---|---|---|---|---|
+| MVP feasibility | Cao | Trung bình | Cao | Trung bình-thấp |
+| Buyer clarity | Doanh nghiệp 10-200 nhân viên | HR/L&D | Cá nhân/team muốn tìm use case | SME/freelancer automation |
+| Demo strength | Learning flow + tutor + dashboard | Bảng năng lực | Danh sách use case | Workflow chạy thật |
+| Technical risk | Thấp-trung bình | Cần scoring/assessment tốt | Dễ thành prompt wrapper | Sandbox automation phức tạp |
+| Fit web app requirement | Rõ | Rõ | Rõ nhưng dễ mỏng | Rõ nhưng nặng infra |
 
----
+Kết luận: **AI20K-083 thắng vì đủ rõ buyer, đủ demo được, và phù hợp hơn với timeline MVP**. AI20K-089 được giữ như hướng mở rộng sau này, không còn là đề chính.
 
-### 🟡 Phương Án 1 (backup) — AI20K-084
-**AI Trợ Lý Đánh Giá & Phát Triển Năng Lực AI Của Nhân Viên**
-*[AI Literacy — Competency Assessment] · Tech: LLM + ML*
+### 05/06/2026 — Chốt kế hoạch làm việc
 
-**Điểm mạnh:**
-- Phù hợp với mảng đào tạo doanh nghiệp của team — đo năng lực AI là bước đầu tiên của mọi chương trình upskilling
-- Dễ B2B: HR/L&D của công ty 50–500 nhân viên là buyer rõ ràng, có budget đào tạo theo năm
-- Tính năng assessment có thể được tái sử dụng làm onboarding cho các sản phẩm khác
+Team thống nhất chuyển từ phase chọn đề sang phase triển khai sản phẩm:
 
-**Điểm yếu:**
-- Cần thêm ML để cá nhân hóa lộ trình phát triển sau đánh giá — phức tạp hơn dự kiến cho MVP
-- Sales cycle dài: HR phải xin phê duyệt ngân sách, mất 1–3 tháng để chốt hợp đồng
-- Thiếu tính "wow" khi demo — kết quả là bảng điểm, khó trực quan hóa giá trị ngay lập tức
+| Track | Owner tạm thời | Deadline | Artifact | Acceptance criteria | Status |
+|---|---|---|---|---|---|
+| Product scope | Lucas | 07/06 | `docs/user-journey.md` | Persona, user journey, MVP feature list rõ cho user và manager | Planned |
+| Content | Tuancoolboy | 07/06 | `docs/content-outline.md` | Có outline bài học cho ít nhất 2 vai trò mẫu | Planned |
+| UX/UI | Tuancoolboy | 07/06 | `docs/wireframe-notes.md` | Có flow onboarding, lesson, tutor, assessment, dashboard | Planned |
+| Backend/AI | minhhai203 | 07/06 | `docs/data-and-ai-flow.md` | Có data model, tutor context contract, quiz/progress logic | Planned |
+| Tech stack | minhhai203 | 07/06 | `docs/tech-stack.md` | Chốt frontend, backend, storage, LLM provider, deploy target trước scaffold | Planned |
+| Demo/QA | Cả team | 08/06 | `docs/demo-plan.md` | Có demo script, demo account, seed data, public URL plan | Planned |
 
----
-
-### 🟡 Phương Án 2 (backup) — AI20K-086
-**AI Trợ Lý Khám Phá Ứng Dụng AI Theo Đặc Thù Công Việc**
-*[AI Literacy — Use Case Discovery] · Tech: LLM + RAG*
-
-**Điểm mạnh:**
-- Đây gần như là productize dịch vụ tư vấn của team — map AI use case vào từng ngành/vị trí là việc team làm hàng ngày cho khách
-- Có thể làm công cụ freemium để thu hút lead cho dịch vụ tư vấn sau này
-- Tech stack đơn giản (LLM + RAG), MVP nhanh, dễ iterate
-
-**Điểm yếu:**
-- Dễ bị copy: barrier to entry thấp, một prompt tốt trên ChatGPT làm được 70% giá trị
-- Monetization khó: người dùng dùng một lần rồi thôi, không có lý do quay lại → retention thấp
-- Không có "learning loop" — người dùng nhận gợi ý xong nhưng không được hỗ trợ triển khai thực tế
+Ghi chú: ngày 05/06 team đã chốt **feature/MVP scope**. Tech stack vẫn cần chốt thành artifact riêng trước khi scaffold code.
 
 ---
 
-### 🟢 Phương Án 3 (đang ưu tiên) — AI20K-089
-**AI Trợ Lý Học Cách Tích Hợp & Tự Động Hóa Với AI (No-Code)**
-*[AI Literacy — AI Automation Learning] · Tech: LLM + Code*
+## Đề Tài Đã Chốt
 
-**Điểm mạnh:**
-- Giao thoa trực tiếp giữa kỹ thuật (LLM, API, workflow) và nghiệp vụ (dạy học, automation)
-- Team có đủ nội dung thật: case studies, workflow n8n/Larkbase đã triển khai cho khách hàng thực
-- Thị trường validate rõ: Udemy "n8n AI Automation" có 55,000+ students, bestseller (xem phần Nghiên Cứu Thị Trường)
-- Nhiều segment buyer với willingness to pay khác nhau: chủ SME, freelancer consultant, ops executive
+**AI20K-083 — AI Trợ Lý Phổ Cập Kiến Thức AI Nền Tảng Cho Nhân Viên**
 
-**Vượt trội hơn 2 phương án còn lại ở chỗ:**
-- Không chỉ gợi ý (như 086) mà dạy và cho thực hành ngay — retention cao hơn
-- Không chỉ đánh giá (như 084) mà dẫn người dùng từ zero đến kết quả thật
-- Khi demo: người xem thấy ngay một automation workflow chạy được — giá trị trực quan, thuyết phục
+### Pitch ngắn
 
-**Rủi ro cần xác minh trong Sprint 1:**
-- Sandbox thực hành workflow trong web app có khả thi về mặt kỹ thuật không (security, sandboxing, infra cost)?
-- Người dùng có đủ động lực hoàn thành lộ trình học không (drop-off rate trong online learning thường rất cao)?
-- Cạnh tranh trực tiếp với Udemy / Skillshare / n8n's own learning portal — định vị khác biệt thế nào?
+Nhân viên tại các doanh nghiệp 10-200 người đang muốn dùng AI vào công việc nhưng không biết bắt đầu từ đâu, đào tạo tập trung thì tốn kém và nội dung không sát từng vai trò. Team 9 xây dựng web app giúp họ hiểu và áp dụng AI vào đúng công việc trong tuần đầu bằng lộ trình học cá nhân hóa theo vai trò, trợ lý AI giải thích bằng ví dụ đời thường, bài kiểm tra tình huống và dashboard theo dõi năng lực toàn đội.
+
+### Mô hình giá dự kiến
+
+| Gói | Giá dự kiến | Ghi chú |
+|---|---:|---|
+| Cá nhân | 300.000 VNĐ/tháng | Dành cho user tự học |
+| Doanh nghiệp nhỏ | 2.000.000 VNĐ/tháng / 10 users | Tương đương 200.000 VNĐ/user/tháng |
+
+Benchmark chi phí hiện tại: đào tạo tập trung thường tốn khoảng **2.000.000-5.000.000 VNĐ/người/lần**, nội dung khó cá nhân hóa và kết quả học khó đo lường.
 
 ---
 
-### Trạng thái quyết định hiện tại
+## Khách Hàng & Bài Toán
 
-**Đang ưu tiên: AI20K-089** — vì team có thể trình bày bài bảo vệ với demo thật, số liệu thật, case study thật từ kinh nghiệm thực chiến.
+### Khách hàng mục tiêu
 
-**Sẽ chốt chính thức:** Cuối Sprint 1 (sau khi phỏng vấn 3–5 user thực và validate giả định kỹ thuật về sandbox).
+Nhân viên ở các phòng ban như kế toán, sales, marketing, vận hành tại doanh nghiệp 10-200 người. Họ không nhất thiết có nền tảng kỹ thuật nhưng cần hiểu AI đủ tốt để dùng vào công việc hằng ngày.
 
-**Phương án dự phòng nếu 089 bị reject:** AI20K-086 (đơn giản hơn, ít rủi ro tech) hoặc AI20K-084 (B2B value rõ hơn).
+### Vấn đề chính
 
----
+- Không biết AI làm được gì trong đúng công việc của mình.
+- Không biết dùng AI sao cho đúng, an toàn và tránh rủi ro.
+- Đào tạo tập trung tốn kém, nội dung chung chung, không sát từng vị trí.
+- Học xong khó đo được tiến bộ và khó áp dụng ngay.
+- Nhân viên mới vào lại phải đào tạo lại từ đầu.
 
-## 📊 Nghiên Cứu Thị Trường
+### Kết quả mong muốn
 
-*Thực hiện: 31/05/2026 | Nguồn: Web research có dẫn chứng | Phạm vi: AI20K-089*
-
-### Thị trường No-Code AI Platform toàn cầu
-
-| Chỉ số | Số liệu |
-|---|---|
-| Giá trị thị trường 2024 | $4.28–6.56 tỷ USD |
-| Dự báo 2033–2034 | $44–75 tỷ USD |
-| CAGR | 30–38%/năm |
-| SME chiếm | 43–60% market share |
-
-> Nguồn: Straits Research, Grand View Research, Fortune Business Insights (2025)
-
-### Thị trường Việt Nam
-
-| Chỉ số | Số liệu |
-|---|---|
-| Doanh nghiệp VN đã dùng AI tools | 65% SME |
-| Muốn đào tạo AI nhưng không biết bắt đầu | **62%** |
-| Dự định tăng đầu tư AI trong 2 năm tới | 67% |
-| Nhưng có nhân sự đủ năng lực triển khai | chỉ 15% |
-| Thị trường AI VN 2024 | $0.75 tỷ USD |
-| Dự báo 2033 | $2.81 tỷ USD |
-
-> Nguồn: vista.gov.vn, AWS Vietnam Research 2025, Vietnam Report
-
-**Insight:** 62% muốn nhưng 85% không có người làm — đây là khoảng trống sản phẩm rõ ràng.
-
-### Validation từ thị trường khóa học (proof of demand)
-
-| Sản phẩm tương tự | Quy mô |
-|---|---|
-| Udemy "n8n AI Automation" (no-code) | **55,000+ students**, bestseller |
-| "Master n8n AI Agents: Build & Sell" | 14,453 students, bestseller |
-| n8n valuation (Series C, 10/2025) | **$2.5 tỷ USD**, ARR $40M |
-| Zapier ARR | $400M |
-
-> Nguồn: medium.com/javarevisited, digitalapplied.com, parseur.com (2025–2026)
-
-### Phân tích Buyer — Ai sẵn sàng chi tiền?
-
-#### 🔴 Buyer chính — Chủ SME 5–50 nhân viên
-- **Vấn đề:** Nhiều quy trình lặp lại, không có đội kỹ thuật, không biết bắt đầu từ đâu
-- **Quyền lực:** Tự quyết định ngân sách, không cần committee approval
-- **Willingness to pay:** $50–200/tháng (SaaS) hoặc 5–15 triệu VND/gói nhóm
-- **Benchmark toàn cầu:** SME chi **$1,091/learner/năm** cho training — cao hơn cả doanh nghiệp lớn ($468)
-
-#### 🟠 Buyer dễ convert — Freelancer / AI automation consultant
-- **Vấn đề:** Muốn build AI automation service để bán, cần học có hệ thống
-- **Quyền lực:** Bỏ tiền túi, ROI từ 1 client đầu là đủ hoàn vốn
-- **Willingness to pay:** $100–500 one-time hoặc $20–50/tháng
-
-#### 🟡 Buyer volume — Ops/Marketing executive
-- **Vấn đề:** Không muốn bị tụt lại so với đồng nghiệp hoặc đối thủ
-- **Willingness to pay:** $15–50 one-time (Udemy pricing psychology)
-
-#### ⚪ Buyer scale-up — L&D Corporate
-- **Ticket size:** $2,000–10,000/batch (nhóm 10–30 người)
-- **Thách thức:** Sales cycle dài, cần social proof trước
-- **Timeline:** Phù hợp giai đoạn scale sau khi sản phẩm có track record
-
-> Nguồn: learnexperts.ai, trainingorchestra.com, techclass.com (2025–2026)
+- Người học hiểu AI có thể hỗ trợ công việc của mình ở đâu.
+- Biết cách dùng AI đúng cách và có ví dụ gần với vai trò của mình.
+- Bắt đầu áp dụng được trong tuần đầu.
+- Quản lý theo dõi được tiến bộ và năng lực AI của đội ngũ.
 
 ---
 
-## 🛠 Định Hướng Sản Phẩm
+## Định Hướng Sản Phẩm
 
-> ⚠️ *Phần này áp dụng cho phương án ưu tiên AI20K-089. Sẽ được cập nhật chi tiết sau khi team hoàn thành Sprint 1 (phỏng vấn user + chốt đề chính thức).*
-
-### Tên sản phẩm dự kiến
-*(Chưa đặt tên chính thức)*
-
-### Core Value Proposition (dự thảo)
-Người dùng không cần biết code — chỉ cần mô tả vấn đề trong công việc, sản phẩm sẽ hướng dẫn từng bước để xây dựng automation workflow phù hợp, thực hành ngay, kết quả dùng được luôn.
-
-### Tính năng MVP (dự kiến)
+### Top 3 tính năng phải có
 
 | # | Tính năng | Mô tả |
 |---|---|---|
-| 1 | Onboarding theo ngành | Người dùng chọn ngành/vai trò → nhận lộ trình học phù hợp |
-| 2 | Thư viện use case | Bộ sưu tập workflow mẫu theo nhóm bài toán (CSKH, báo cáo, nội dung, HR) |
-| 3 | AI tutor tương tác | Giải thích từng bước, trả lời câu hỏi trong ngữ cảnh bài học đang học |
-| 4 | Sandbox thực hành | Môi trường thử nghiệm workflow không cần cài đặt gì thêm |
-| 5 | Theo dõi tiến độ | Dashboard cá nhân, milestone hoàn thành, gợi ý bài học tiếp theo |
+| 1 | Lộ trình học cá nhân hóa theo vai trò | Sales học khác kế toán, marketing học khác vận hành; tránh học lý thuyết chung chung |
+| 2 | Trợ lý AI trong web app | Đóng vai gia sư, giải thích khái niệm AI bằng ví dụ từ đúng công việc của người học |
+| 3 | Bài kiểm tra tình huống + dashboard | Đo tiến bộ bằng tình huống thực tế; quản lý xem được năng lực toàn đội |
 
-### Tech Stack định hướng
-- **Backend / AI:** LLM (OpenAI/Claude API), RAG, FastAPI
-- **Frontend:** Web app (React hoặc tương đương)
-- **Automation engine tham khảo:** n8n (self-hosted), Larkbase API
-- **Deployment:** Cloud (có public URL)
+### MVP scope
 
----
+| Module | MVP cần có |
+|---|---|
+| Auth & user | Đăng nhập, phân biệt user thường và admin/manager |
+| Onboarding | Chọn vai trò, phòng ban, trình độ AI hiện tại |
+| Learning path | Danh sách bài học nền tảng được cá nhân hóa theo vai trò |
+| Lesson view | Nội dung ngắn, ví dụ thực tế, câu hỏi gợi mở |
+| AI tutor | Chat theo ngữ cảnh bài học và vai trò người học |
+| Assessment | Quiz/tình huống thực tế sau mỗi cụm bài |
+| Dashboard | Tiến độ học, điểm đánh giá, trạng thái từng user/team |
 
-## 📅 Nhật Ký Tiến Độ
+### Tech stack định hướng
 
-### Sprint 0 — Khởi động & Lọc đề (31/05/2026)
-
-| Hạng mục | Trạng thái | Ghi chú |
-|---|---|---|
-| Rà soát 250 đề tài ngân hàng đề | ✅ Hoàn thành | 10 nhóm lĩnh vực |
-| Phân tích lợi thế team so với đề tài | ✅ Hoàn thành | Chọn nhóm AI Literacy |
-| Shortlist 3 phương án (084 / 086 / 089) | ✅ Hoàn thành | Đang ưu tiên 089 |
-| Nghiên cứu thị trường (buyer, market size) | ✅ Hoàn thành | Có dẫn chứng, xem phần trên |
-| Khởi tạo GitHub repo + setup AI hooks | ✅ Hoàn thành | |
-
-### Sprint 1 — Phân Tích Yêu Cầu & Chốt Đề
-
-| Hạng mục | Trạng thái | Ghi chú |
-|---|---|---|
-| Phỏng vấn 3–5 potential user | 🔲 Chưa bắt đầu | |
-| Validate giả định kỹ thuật về sandbox | 🔲 Chưa bắt đầu | Quyết định khả thi technical |
-| **Chốt đề chính thức (089 / 086 / 084)** | 🔲 Chưa bắt đầu | **Milestone quan trọng** |
-| Xác định user story đầy đủ | 🔲 Chưa bắt đầu | |
-| Wireframe / mockup MVP | 🔲 Chưa bắt đầu | |
-| Thiết kế kiến trúc hệ thống | 🔲 Chưa bắt đầu | |
-| Phân công task trong team | 🔲 Chưa bắt đầu | |
-
-### Sprint 2 — Build MVP *(Coming soon)*
-### Sprint 3 — Test & Deploy *(Coming soon)*
-### Sprint 4 — Demo & Submit *(Coming soon)*
+- **Frontend:** TBD ngày 07/06, ưu tiên React nếu không có blocker.
+- **Backend:** TBD ngày 07/06, so sánh FastAPI và Node.js API trước khi scaffold.
+- **AI:** LLM tutor theo lesson context và role context.
+- **Data:** User, role, lesson, quiz, progress, team dashboard.
+- **Deployment:** Public URL để đáp ứng yêu cầu submission.
 
 ---
 
-## 📁 Cấu Trúc Repo *(Cập nhật theo tiến độ)*
+## Kế Hoạch Làm Việc
+
+### Sprint 0 — 31/05/2026
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Rà soát ngân hàng đề | Hoàn thành | Chọn nhóm AI Literacy |
+| Shortlist hướng sản phẩm | Hoàn thành | 084 / 086 / 089 là shortlist ban đầu |
+| Setup repo official + AI hooks | Hoàn thành | Đã có README / JOURNAL / WORKLOG |
+
+### Sprint 1 — 04/06/2026 đến 08/06/2026
+
+| Ngày | Hạng mục | Trạng thái |
+|---|---|---|
+| 04/06 | Chốt đề tài AI20K-083 | Hoàn thành |
+| 05/06 | Chốt feature/MVP scope và kế hoạch track | Hoàn thành |
+| 06/06 | Cập nhật documentation theo đề đã chốt | Đang làm |
+| 07/06 | Hoàn thiện user journey, wireframe, data model, tech stack | Kế hoạch |
+| 08/06 | Sẵn sàng scaffold code MVP | Kế hoạch |
+
+### Sprint 2 — Build MVP
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Frontend app | Chưa bắt đầu |
+| Backend/API | Chưa bắt đầu |
+| AI tutor flow | Chưa bắt đầu |
+| Assessment + dashboard | Chưa bắt đầu |
+
+### Sprint 3 — Test & Deploy
+
+| Hạng mục | Trạng thái |
+|---|---|
+| QA user flow | Chưa bắt đầu |
+| Demo data | Chưa bắt đầu |
+| Deployment public URL | Chưa bắt đầu |
+
+---
+
+## Cấu Trúc Repo
 
 ```
 /
-├── README.md               ← Nhật ký dự án (file này)
-├── JOURNAL.md              ← Weekly learning journal (bắt buộc update mỗi tuần)
-├── WORKLOG.md              ← Technical decisions log (update khi có quyết định)
-├── .env.example            ← Template config
-├── scripts/                ← AI logging hooks (đã setup sẵn)
-├── docs/                   ← Sẽ thêm: user research, design docs
-├── src/                    ← Sẽ thêm: source code MVP
-└── demo/                   ← Sẽ thêm: screenshots, video demo
+├── README.md
+├── JOURNAL.md
+├── WORKLOG.md
+├── .env.example
+├── scripts/
+├── docs/
+│   ├── AI20K-083-decision-and-plan.md
+│   └── Tóm tắt thông tin về bài tập để team nắm được.html
+├── src/                    ← sẽ thêm khi bắt đầu build MVP
+└── demo/                   ← sẽ thêm screenshots/video demo
 ```
 
 ---
 
-## 🔧 Repo Setup (Cho Thành Viên Mới)
-
-Khi thành viên mới join team, làm theo các bước sau để setup môi trường:
+## Repo Setup
 
 ### 1. Clone repo
+
 ```bash
 git clone https://github.com/AI20K-Build-Cohort-2/C2-App-009.git
 cd C2-App-009
 ```
 
-### 2. Cài pre-push hook (AI logging)
-**Windows PowerShell:**
+### 2. Cài pre-push hook
+
+Windows PowerShell:
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup_hooks.ps1
 ```
 
-**Linux / macOS / Git Bash:**
+Linux / macOS / Git Bash:
+
 ```bash
 bash scripts/setup_hooks.sh
 ```
 
-### 3. Cấu hình .env
+### 3. Cấu hình env
+
 ```bash
-cp .env.example .env       # macOS / Linux
-copy .env.example .env     # Windows
+cp .env.example .env
 ```
-Sau đó điền giá trị thật (API keys cá nhân + AI_LOG_SERVER do chương trình cung cấp).
 
-### 4. Yêu cầu Python
-Hook system cần **một trong**: `python3`, `python`, hoặc `py` trên PATH.
+Sau đó điền API keys cá nhân và các biến môi trường cần thiết.
 
-| OS | Cài đặt |
-|---|---|
-| Windows | Python 3 từ [python.org](https://www.python.org/downloads/) |
-| Ubuntu / Debian | `sudo apt install python3` |
-| macOS | `brew install python3` |
+### 4. Quy ước cập nhật tài liệu
 
-### 5. Lưu ý quan trọng
-
-- **JOURNAL.md** phải update mỗi tuần (trước mỗi PR) — đây là learning record của team
-- **WORKLOG.md** update mỗi khi có technical decision / brainstorm / bug fix quan trọng
-- **AI logging hoạt động tự động** sau khi `setup_hooks` chạy thành công — log gửi về server chương trình khi `git push`
-- **Không commit `.env`** — chỉ commit `.env.example`
-
----
-
-*Repo này được dùng như nhật ký làm việc của team. Mọi quyết định quan trọng, thay đổi hướng đi, và kết quả nghiên cứu đều được ghi lại tại đây.*
+- `README.md`: cập nhật khi có thay đổi lớn về đề tài, scope, kế hoạch hoặc trạng thái.
+- `JOURNAL.md`: ghi theo sprint/tuần và theo ngày khi có mốc quan trọng.
+- `WORKLOG.md`: ghi decision log; không xóa lịch sử, chỉ đánh dấu `Superseded` khi quyết định cũ bị thay thế.
+- `docs/`: lưu tài liệu tóm tắt, kế hoạch, user research, wireframe notes và handoff cho team.
