@@ -3,9 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function AuthRegisterForm() {
@@ -39,29 +36,34 @@ export function AuthRegisterForm() {
       return;
     }
 
-    // Nếu Supabase bắt confirm email → session = null. Báo user check email.
     if (!data.session) {
       setStatus("success");
       return;
     }
 
-    // Login luôn (confirm email tắt trong dev).
     router.push("/onboarding");
     router.refresh();
   }
 
   if (status === "success") {
     return (
-      <div className="space-y-3 rounded-lg border border-green-200 bg-green-50 p-6 text-center">
-        <p className="text-lg font-semibold text-green-900">Đã tạo tài khoản!</p>
-        <p className="text-sm text-green-800">
-          Kiểm tra email để xác nhận, sau đó đăng nhập.
-        </p>
+      <div className="space-y-4 rounded-2xl border border-brand/20 bg-brand-soft p-7 text-center">
+        <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-2xl text-brand-foreground">
+          ✓
+        </div>
+        <div>
+          <p className="font-display text-xl font-bold text-brand">
+            Đã tạo tài khoản!
+          </p>
+          <p className="mt-1 text-sm text-ink-2">
+            Kiểm tra email để xác nhận, sau đó đăng nhập.
+          </p>
+        </div>
         <Link
           href="/login"
-          className="inline-block text-sm font-medium text-green-900 underline"
+          className="inline-flex items-center text-sm font-semibold text-brand hover:underline"
         >
-          Quay lại đăng nhập
+          Quay lại đăng nhập →
         </Link>
       </div>
     );
@@ -69,32 +71,50 @@ export function AuthRegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" required autoComplete="email" />
+      <div className="space-y-1.5">
+        <label htmlFor="email" className="block text-sm font-semibold text-ink-2">
+          Email công ty
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="ban@congty.vn"
+          className="w-full rounded-xl border-2 border-line bg-card px-4 py-3 text-base transition placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+        />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="password">Mật khẩu (≥ 8 ký tự)</Label>
-        <Input
+      <div className="space-y-1.5">
+        <label htmlFor="password" className="block text-sm font-semibold text-ink-2">
+          Mật khẩu <span className="font-normal text-ink-3">(≥ 8 ký tự)</span>
+        </label>
+        <input
           id="password"
           name="password"
           type="password"
           required
           minLength={8}
           autoComplete="new-password"
+          placeholder="••••••••"
+          className="w-full rounded-xl border-2 border-line bg-card px-4 py-3 text-base transition placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
         />
       </div>
       {status === "error" && (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm font-medium text-destructive" role="alert">
           {errorMessage}
         </p>
       )}
-      <Button type="submit" disabled={status === "submitting"} className="w-full">
-        {status === "submitting" ? "Đang tạo..." : "Tạo tài khoản"}
-      </Button>
-      <p className="text-center text-sm text-muted-foreground">
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-accent-foreground shadow-md transition hover:bg-accent/90 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {status === "submitting" ? "Đang tạo..." : "Tạo tài khoản →"}
+      </button>
+      <p className="text-center text-sm text-ink-2">
         Đã có tài khoản?{" "}
-        <Link href="/login" className="font-medium text-zinc-900 hover:underline">
+        <Link href="/login" className="font-semibold text-brand hover:underline">
           Đăng nhập
         </Link>
       </p>

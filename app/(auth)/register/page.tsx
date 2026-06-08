@@ -7,10 +7,15 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold tracking-tight">Tạo tài khoản</h1>
-        <p className="mt-1 text-sm text-zinc-600">
+    <div className="space-y-7">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+          Bắt đầu hành trình
+        </p>
+        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink">
+          Tạo tài khoản
+        </h1>
+        <p className="mt-1.5 text-sm text-ink-2">
           Miễn phí trong thời gian dùng thử.
         </p>
       </div>

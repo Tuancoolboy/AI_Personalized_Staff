@@ -8,14 +8,23 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold tracking-tight">Đăng nhập</h1>
-        <p className="mt-1 text-sm text-zinc-600">
+    <div className="space-y-7">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+          Chào mừng trở lại
+        </p>
+        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink">
+          Đăng nhập
+        </h1>
+        <p className="mt-1.5 text-sm text-ink-2">
           Tiếp tục lộ trình AI của bạn.
         </p>
       </div>
-      <Suspense fallback={<p className="text-center text-sm text-zinc-500">Đang tải...</p>}>
+      <Suspense
+        fallback={
+          <p className="text-center text-sm text-ink-3">Đang tải...</p>
+        }
+      >
         <AuthLoginForm />
       </Suspense>
     </div>

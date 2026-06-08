@@ -1,9 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -13,7 +10,6 @@ export function LandingLeadForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    // Capture form ref trước await — React nullify currentTarget sau khi event handler return.
     const form = event.currentTarget;
     setStatus("submitting");
     setErrorMessage("");
@@ -48,16 +44,23 @@ export function LandingLeadForm() {
     } catch (error) {
       setStatus("error");
       setErrorMessage(
-        error instanceof Error ? error.message : "Có lỗi xảy ra, vui lòng thử lại.",
+        error instanceof Error
+          ? error.message
+          : "Có lỗi xảy ra, vui lòng thử lại.",
       );
     }
   }
 
   if (status === "success") {
     return (
-      <div className="rounded-lg border border-green-200 bg-green-50 p-6 text-center">
-        <p className="text-lg font-semibold text-green-900">Đã ghi nhận!</p>
-        <p className="mt-1 text-sm text-green-800">
+      <div className="rounded-2xl border border-brand/20 bg-brand-soft p-7 text-center">
+        <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-2xl text-brand-foreground">
+          ✓
+        </div>
+        <p className="mt-3 font-display text-xl font-bold text-brand">
+          Đã ghi nhận!
+        </p>
+        <p className="mt-1 text-sm text-ink-2">
           Cảm ơn bạn — chúng tôi sẽ gửi tin khi sản phẩm mở cửa.
         </p>
       </div>
@@ -66,29 +69,50 @@ export function LandingLeadForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="name">Tên của bạn (tùy chọn)</Label>
-        <Input id="name" name="name" type="text" placeholder="Ví dụ: Nguyễn Văn A" />
+      <div className="space-y-1.5">
+        <label
+          htmlFor="name"
+          className="block text-sm font-semibold text-ink-2"
+        >
+          Tên của bạn <span className="font-normal text-ink-3">(tùy chọn)</span>
+        </label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Ví dụ: Nguyễn Văn A"
+          className="w-full rounded-xl border-2 border-line bg-card px-4 py-3 text-base transition placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+        />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="email">Email *</Label>
-        <Input
+      <div className="space-y-1.5">
+        <label
+          htmlFor="email"
+          className="block text-sm font-semibold text-ink-2"
+        >
+          Email <span className="text-accent">*</span>
+        </label>
+        <input
           id="email"
           name="email"
           type="email"
           required
           placeholder="ban@congty.vn"
+          className="w-full rounded-xl border-2 border-line bg-card px-4 py-3 text-base transition placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
         />
       </div>
       {status === "error" && (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm font-medium text-destructive" role="alert">
           {errorMessage}
         </p>
       )}
-      <Button type="submit" disabled={status === "submitting"} className="w-full">
-        {status === "submitting" ? "Đang gửi..." : "Nhận tin khi mở cửa"}
-      </Button>
-      <p className="text-xs text-muted-foreground text-center">
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-accent-foreground shadow-md transition hover:bg-accent/90 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {status === "submitting" ? "Đang gửi..." : "Nhận tin khi mở cửa →"}
+      </button>
+      <p className="text-center text-xs text-ink-3">
         Không spam. Chỉ một email khi sản phẩm sẵn sàng.
       </p>
     </form>

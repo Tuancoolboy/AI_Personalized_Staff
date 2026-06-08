@@ -1,10 +1,12 @@
 ---
 phase: 6
-title: "Deploy Vercel"
-status: pending
+title: Deploy Vercel
+status: completed
 priority: P1
-effort: "1h"
-dependencies: [2, 4]
+effort: 1h
+dependencies:
+  - 2
+  - 4
 ---
 
 # Phase 6: Deploy Vercel

@@ -4,7 +4,7 @@ description: >-
   Khởi tạo Next.js 16 + shadcn, build landing page thu lead, setup Supabase +
   Auth, deploy Vercel. Mục tiêu: landing LIVE trong tuần 1 để bắt đầu thu lead
   khi app phía sau còn xây.
-status: pending
+status: completed
 priority: P1
 branch: ''
 tags:
@@ -43,7 +43,7 @@ Ship landing page lên Vercel để **bắt đầu thu lead từ ngày 1**, song
 | 3 | [Supabase schema + RLS](./phase-03-supabase-schema-rls.md) | Completed |
 | 4 | [API leads + Supabase client](./phase-04-api-leads-supabase-client.md) | Completed |
 | 5 | [Auth login/register](./phase-05-auth-login-register.md) | Completed |
-| 6 | [Deploy Vercel](./phase-06-deploy-vercel.md) | Pending |
+| 6 | [Deploy Vercel](./phase-06-deploy-vercel.md) | Completed |
 
 ## Success criteria (toàn plan)
 

@@ -3,9 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function AuthLoginForm() {
@@ -39,31 +36,49 @@ export function AuthLoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" required autoComplete="email" />
+      <div className="space-y-1.5">
+        <label htmlFor="email" className="block text-sm font-semibold text-ink-2">
+          Email
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="ban@congty.vn"
+          className="w-full rounded-xl border-2 border-line bg-card px-4 py-3 text-base transition placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+        />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="password">Mật khẩu</Label>
-        <Input
+      <div className="space-y-1.5">
+        <label htmlFor="password" className="block text-sm font-semibold text-ink-2">
+          Mật khẩu
+        </label>
+        <input
           id="password"
           name="password"
           type="password"
           required
           autoComplete="current-password"
+          placeholder="••••••••"
+          className="w-full rounded-xl border-2 border-line bg-card px-4 py-3 text-base transition placeholder:text-ink-3 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
         />
       </div>
       {status === "error" && (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm font-medium text-destructive" role="alert">
           {errorMessage}
         </p>
       )}
-      <Button type="submit" disabled={status === "submitting"} className="w-full">
-        {status === "submitting" ? "Đang đăng nhập..." : "Đăng nhập"}
-      </Button>
-      <p className="text-center text-sm text-muted-foreground">
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 text-base font-semibold text-brand-foreground shadow-md transition hover:bg-brand-2 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {status === "submitting" ? "Đang đăng nhập..." : "Đăng nhập →"}
+      </button>
+      <p className="text-center text-sm text-ink-2">
         Chưa có tài khoản?{" "}
-        <Link href="/register" className="font-medium text-zinc-900 hover:underline">
+        <Link href="/register" className="font-semibold text-brand hover:underline">
           Đăng ký
         </Link>
       </p>
