@@ -13,27 +13,190 @@
 
 ---
 
+## User Story → Task Traceability
+
+| User Story | Mô tả | Tasks |
+|-----------|-------|-------|
+| US-01 | Lộ trình học AI theo vai trò | BE-03, BE-05, FE-04, FE-05 |
+| US-02 | Hỏi trợ lý AI theo ngữ cảnh | BE-06, FE-06 |
+| US-03 | Kiểm tra tình huống thực tế | BE-07, FE-07 |
+| US-04 | Nhật ký "tiết kiệm giờ" | BE-08, FE-05 (1-tap), FE-08 |
+| US-05 | Đăng ký/đăng nhập | BE-01, FE-02 |
+| US-06 (P1 scope) | Gợi ý công cụ AI → **Starter Kit trong lộ trình** | BE-03 (starter_kit_json), FE-05 |
+| US-07 | Dashboard quản lý | ❌ Phase 2 |
+| US-08 | Quản lý tài khoản nhân viên | ❌ Phase 2 |
+
+> **Ghi chú US-06:** Phạm vi Phase 1 của US-06 = Starter Kit (bộ prompt mẫu + danh sách công cụ AI) được hiển thị trong mỗi module của lộ trình. Không có màn gợi ý riêng. Nâng cao (AI-driven recommendation) → Phase 2.
+
+---
+
+## Tech Stack — ĐÃ CHỐT
+
+> [!IMPORTANT]
+> Tech stack đã chốt. Không dùng "hoặc" — team thống nhất 1 stack duy nhất.
+
+| Layer | Stack | Lý do |
+|-------|-------|-------|
+| Frontend | **Next.js 14 (App Router)** + TailwindCSS | App Router là default mới, SSR/SSG tốt |
+| Backend | **Next.js API Routes** (monorepo) | Không cần tách service, đơn giản cho team nhỏ |
+| Database | **PostgreSQL** (Supabase) | Hosted, free tier đủ MVP, có auth tích hợp nếu cần |
+| Auth | **Custom JWT** (jose + bcrypt) | Nhẹ hơn NextAuth cho MVP, kiểm soát hoàn toàn |
+| AI | **OpenAI GPT-4o-mini** | Rẻ nhất, chất lượng đủ cho Q&A cơ bản |
+| Deploy | **Vercel** (full-stack) | Zero config cho Next.js |
+| Rate-limit | **DB table** (user_tutor_usage) | Không cần Redis cho Phase 1, đủ perf |
+
+---
+
+## Standard Error Format
+
+> Tất cả API endpoints phải trả error theo format này:
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Mô tả lỗi cho user (tiếng Việt)",
+    "details": {}
+  }
+}
+```
+
+**Error codes chuẩn:**
+| Code | HTTP Status | Khi nào |
+|------|:-----------:|--------|
+| `VALIDATION_ERROR` | 400 | Field thiếu hoặc sai format |
+| `UNAUTHORIZED` | 401 | Chưa login hoặc token hết hạn |
+| `FORBIDDEN` | 403 | Không có quyền |
+| `NOT_FOUND` | 404 | Resource không tồn tại |
+| `CONFLICT` | 409 | Duplicate (email đã tồn tại...) |
+| `RATE_LIMIT_EXCEEDED` | 429 | Vượt giới hạn |
+| `INTERNAL_ERROR` | 500 | Lỗi server không xác định |
+
+---
+
+## Database ER Diagram
+
+```mermaid
+erDiagram
+    users {
+        uuid id PK
+        varchar email UK
+        varchar password_hash
+        varchar name
+        varchar role "sales | accounting | marketing | operations | other"
+        varchar ai_level "beginner | basic | frequent"
+        timestamp onboarded_at
+        timestamp created_at
+    }
+    
+    learning_paths {
+        uuid id PK
+        varchar role
+        varchar title
+        text description
+    }
+    
+    modules {
+        uuid id PK
+        uuid learning_path_id FK
+        varchar title
+        int duration_min
+        int order_index
+        text content_md
+        jsonb starter_kit_json
+    }
+    
+    user_progress {
+        uuid id PK
+        uuid user_id FK
+        uuid module_id FK
+        varchar status "not_started | in_progress | completed"
+        timestamp completed_at
+    }
+    
+    quiz_questions {
+        uuid id PK
+        uuid module_id FK
+        text question
+        jsonb options_json
+        varchar correct_answer
+        text explanation
+    }
+    
+    quiz_results {
+        uuid id PK
+        uuid user_id FK
+        uuid module_id FK
+        int score
+        jsonb answers_json
+        timestamp submitted_at
+    }
+    
+    journals {
+        uuid id PK
+        uuid user_id FK
+        float hours_saved
+        int usefulness_score "1-10"
+        text note
+        timestamp logged_at
+    }
+    
+    user_tutor_usage {
+        uuid id PK
+        uuid user_id FK
+        date usage_date
+        int count
+    }
+    
+    leads {
+        uuid id PK
+        varchar email
+        timestamp created_at
+    }
+    
+    users ||--o{ user_progress : has
+    users ||--o{ quiz_results : takes
+    users ||--o{ journals : logs
+    users ||--o{ user_tutor_usage : uses
+    learning_paths ||--|{ modules : contains
+    modules ||--o{ user_progress : tracked_by
+    modules ||--o{ quiz_questions : has
+    modules ||--o{ quiz_results : scored_in
+```
+
+> **Ghi chú schema:**  
+> - Phase 1 dùng 1 bảng `users` cho cả auth + profile. Phase 2 nên tách `user_profiles` khi thêm field manager/HR.  
+> - `quiz_results`: mỗi lần submit quiz tạo 1 record mới (append). `GET /api/progress` lấy **điểm cao nhất** (max) để tính tiến độ. FE hiển thị best score.
+
+---
+
 ## Tổng quan kiến trúc Phase 1
 
 ```
-Frontend (Next.js / React)
-  ├── Landing Page (pre-launch)
-  ├── Auth (Đăng ký / Đăng nhập)
-  ├── Onboarding (chọn vai trò)
-  ├── Home / Lộ trình (timeline modules)
-  ├── Lesson View (nội dung bài học)
-  ├── AI Tutor Chat
-  ├── Quiz / Kiểm tra tình huống
-  └── Progress / Tiến độ cá nhân
-
-Backend (Node.js / FastAPI hoặc Next.js API Routes)
-  ├── Auth API (JWT / session)
-  ├── User & Role API
-  ├── Learning Path API (rule-based)
-  ├── Lesson & Module API
-  ├── AI Tutor API (LLM wrapper + rate-limit)
-  ├── Quiz API (submit + scoring)
-  └── Progress & Journal API
+Frontend (Next.js 14 — App Router)
+  app/
+  ├── (public)/
+  │   ├── page.tsx            ← Landing Page
+  │   ├── login/page.tsx
+  │   └── register/page.tsx
+  ├── (protected)/
+  │   ├── onboarding/page.tsx
+  │   ├── home/page.tsx       ← Lộ trình
+  │   ├── lessons/[id]/page.tsx
+  │   ├── tutor/page.tsx      ← AI Tutor Chat
+  │   ├── quiz/[id]/page.tsx
+  │   └── progress/page.tsx
+  └── api/
+      ├── auth/
+      ├── user/
+      ├── learning-path/
+      ├── modules/
+      ├── tutor/
+      ├── quiz/
+      ├── progress/
+      ├── journal/
+      ├── leads/
+      └── events/              ← Event tracking
 ```
 
 ---
@@ -41,8 +204,8 @@ Backend (Node.js / FastAPI hoặc Next.js API Routes)
 ## Flow chính — User Journey (Phase 1)
 
 ```
-Landing Page → Đăng ký → Onboarding (chọn vai trò)
-  → Home/Lộ trình → Mở Module → Học bài
+Landing Page → Đăng ký → Onboarding (chọn vai trò + trình độ AI)
+  → Home/Lộ trình → Mở Module → Học bài → [Ghi nhật ký 1-tap]
   → Hỏi AI Tutor → Làm Quiz → Xem tiến độ
 ```
 
@@ -76,17 +239,26 @@ Landing Page → Đăng ký → Onboarding (chọn vai trò)
 
 #### [BE-02] User Profile & Role
 
-**Mô tả:** Lưu và cập nhật vai trò người dùng sau onboarding.
+**Mô tả:** Lưu và cập nhật vai trò + trình độ AI của người dùng sau onboarding.
 
 **Tasks:**
-- [ ] `GET /api/user/me` — trả về profile + role hiện tại
-- [ ] `PUT /api/user/me/role` — cập nhật role sau onboarding
-- [ ] Schema DB: thêm field `role` (enum: `sales`, `accounting`, `marketing`, `operations`, `other`), `onboarded_at`
+- [ ] `GET /api/user/me` — trả về profile + role + ai_level hiện tại
+- [ ] `PUT /api/user/me/role` — cập nhật role + ai_level sau onboarding
+- [ ] Schema DB: field `role` (enum: `sales`, `accounting`, `marketing`, `operations`, `other`), `ai_level` (enum: `beginner`, `basic`, `frequent`), `onboarded_at`
+
+**API Contract:**
+```json
+// PUT /api/user/me/role
+{ "role": "sales", "ai_level": "beginner" }
+
+// GET /api/user/me → Response
+{ "id": "...", "email": "...", "name": "...", "role": "sales", "ai_level": "beginner", "onboarded_at": "..." }
+```
 
 **Acceptance Criteria:**
-- [ ] Sau onboarding, role được lưu đúng
-- [ ] `/me` trả đúng role của user đang login
-- [ ] Chưa chọn role → `onboarded_at` null
+- [ ] Sau onboarding, role + ai_level được lưu đúng
+- [ ] `/me` trả đúng role + ai_level của user đang login
+- [ ] Chưa chọn role → `onboarded_at` null, `ai_level` null
 
 ---
 
@@ -126,19 +298,24 @@ Landing Page → Đăng ký → Onboarding (chọn vai trò)
 
 #### [FE-01] Landing Page
 
-**Mô tả:** Trang giới thiệu sản phẩm + thu email/SĐT pre-launch.
+**Mô tả:** Trang giới thiệu sản phẩm + thu email pre-launch. Chạy song song lúc phát triển (PRD mục 4).
 
 **Tasks:**
-- [ ] Hero section: headline + sub + CTA "Dùng thử miễn phí"
-- [ ] Feature section: 3 tính năng chính (lộ trình, AI tutor, dashboard)
-- [ ] Form thu email: input email + submit → gọi `POST /api/leads`
-- [ ] Responsive mobile/desktop
-- [ ] SEO: title tag, meta description, OG tags
+- [ ] Hero section: headline "Giúp nhân viên áp dụng AI ngay trong tuần đầu" + sub + CTA "Dùng thử miễn phí" → link `/register`
+- [ ] Value proposition: 3 tính năng chính (Lộ trình cá nhân hóa, AI Tutor sát công việc, Đo lường tiến bộ)
+- [ ] Social proof section: placeholder cho testimonial / số liệu ("500+ nhân viên đã tham gia" — placeholder)
+- [ ] Form thu email: input email + submit → gọi `POST /api/leads` → toast "Đã đăng ký!"
+- [ ] CTA cuối trang: "Bắt đầu ngay" → `/register`
+- [ ] Responsive mobile (375px) / tablet (768px) / desktop (1280px)
+- [ ] SEO: title tag, meta description, OG image, structured data
+- [ ] Event tracking: `landing_page_view`, `lead_form_submit`, `cta_click`
 
 **Acceptance Criteria:**
-- [ ] Form submit → email được lưu DB
+- [ ] Form submit → email được lưu DB + toast confirmation
 - [ ] Hiển thị đúng trên mobile (375px) và desktop (1280px)
 - [ ] Load < 3s (Lighthouse)
+- [ ] CTA button dẫn đúng sang `/register`
+- [ ] Duplicate email submit → không lỗi, thông báo "Bạn đã đăng ký rồi"
 
 ---
 
@@ -283,11 +460,15 @@ Nhắc người dùng không đưa dữ liệu cá nhân/mật lên công cụ A
 - [ ] Schema DB: `quiz_results` (user_id, module_id, score, answers_json, submitted_at)
 - [ ] Seed: ít nhất 2 role × 3 module × 3 câu hỏi
 
+**Quiz Retry Policy:**
+> Mỗi lần submit tạo 1 record mới (append, không overwrite). `GET /api/progress` lấy **điểm cao nhất** (best score) để tính tiến độ. FE hiển thị best score + số lần thử.
+
 **Acceptance Criteria:**
 - [ ] Câu hỏi đúng theo module/role
 - [ ] Submit → trả điểm + giải thích từng câu
-- [ ] Score ≥70% → module được tính "passed"
-- [ ] Điểm được lưu vào DB, phản ánh vào tiến độ
+- [ ] Score ≥70% → module được tính "passed" (dựa trên best score)
+- [ ] Điểm được lưu vào DB (append), phản ánh vào tiến độ
+- [ ] Làm lại quiz → record mới, best score cập nhật nếu cao hơn
 
 ---
 
@@ -333,7 +514,7 @@ Nhắc người dùng không đưa dữ liệu cá nhân/mật lên công cụ A
 
 ---
 
-### 🔵 SPRINT 4 (Tuần 4–5): Progress + Polish
+### 🔵 SPRINT 4 (Tuần 4–5): Progress + Polish + Event Tracking
 
 ---
 
@@ -341,16 +522,21 @@ Nhắc người dùng không đưa dữ liệu cá nhân/mật lên công cụ A
 
 **Mô tả:** API tổng hợp tiến độ cá nhân + nhật ký "tiết kiệm giờ".
 
+> [!IMPORTANT]
+> Journal (US-04) là tính năng P1 theo PRD — "bằng chứng tiến bộ" dùng để pitch doanh nghiệp. Nếu bị delay, mất KPI "≥3 giờ/người/tuần tiết kiệm".
+> **Mitigation:** Journal 1-tap được tích hợp vào FE-05 (Lesson View) ngay Sprint 2, BE-08 API chuẩn bị từ Sprint 3.
+
 **Tasks:**
-- [ ] `GET /api/progress/summary` — trả tổng % hoàn thành, điểm quiz, tổng giờ tiết kiệm
+- [ ] `GET /api/progress/summary` — trả tổng % hoàn thành, best quiz scores, tổng giờ tiết kiệm
 - [ ] `POST /api/journal` — ghi nhật ký (hours_saved, usefulness_score, note?)
 - [ ] `GET /api/journal` — lịch sử nhật ký
 - [ ] Schema DB: `journals` (user_id, hours_saved, usefulness_score, note, logged_at)
 
 **Acceptance Criteria:**
 - [ ] Ghi nhật ký → tổng giờ tiết kiệm cập nhật ngay
-- [ ] Summary trả đúng số liệu
+- [ ] Summary trả đúng số liệu (dùng best quiz score, không phải latest)
 - [ ] Không thể ghi nhật ký âm giờ
+- [ ] `hours_saved` validate: >= 0, <= 24
 
 ---
 
@@ -412,6 +598,33 @@ Nhắc người dùng không đưa dữ liệu cá nhân/mật lên công cụ A
 
 ---
 
+#### [BE-11] Event Tracking API
+
+**Mô tả:** Ghi nhận sự kiện người dùng để đo KPI theo PRD mục 2.
+
+**Tasks:**
+- [ ] `POST /api/events` — nhận `{ event_name, properties? }`, lưu DB
+- [ ] Schema DB: `events` (id, user_id, event_name, properties_json, created_at)
+- [ ] Index trên (user_id, event_name, created_at) cho query nhanh
+
+**Events cần track (PRD KPIs):**
+| Event | Khi nào | KPI liên quan |
+|-------|---------|---------------|
+| `onboarding_complete` | Sau onboarding xong | Activation ≥80% |
+| `lesson_view` | Mở bài học | Activation |
+| `lesson_complete` | Đánh dấu hoàn thành | Completion rate |
+| `tutor_message_sent` | Gửi tin cho AI Tutor | Activation (dùng Tutor trong tuần 1) |
+| `quiz_submitted` | Submit quiz | Chứng minh hiệu quả |
+| `quiz_passed` | Quiz ≥70% | Chứng minh hiệu quả |
+| `journal_logged` | Ghi nhật ký giờ | ≥3 giờ/người/tuần |
+| `user_return` | Login sau 7+ ngày | Retention ≥40% tuần 2 |
+
+**Acceptance Criteria:**
+- [ ] Events được lưu DB với timestamp
+- [ ] Có thể query: "bao nhiêu user complete onboarding trong 7 ngày?"
+
+---
+
 ## Checklist MVP Done — Phase 1
 
 > Đây là definition of done cho Phase 1. Tất cả items dưới đây phải pass trước khi demo.
@@ -470,23 +683,20 @@ Nhắc người dùng không đưa dữ liệu cá nhân/mật lên công cụ A
 
 ## Ghi chú kỹ thuật
 
-### Tech Stack gợi ý (Phase 1)
-| Layer | Stack |
-|-------|-------|
-| Frontend | Next.js 14 (App Router) + TailwindCSS |
-| Backend | Next.js API Routes hoặc FastAPI |
-| Database | PostgreSQL (Supabase) hoặc SQLite (dev) |
-| Auth | NextAuth.js hoặc custom JWT |
-| AI | OpenAI GPT-4o-mini hoặc Gemini Flash |
-| Deploy | Vercel (FE) + Railway/Render (BE nếu tách) |
-| Cache | Redis (Upstash) — optional cho rate-limit |
-
 ### Naming Convention
 - Branch: `feat/[name]/[task-id]` — ví dụ: `feat/haidm/be-01-auth`
 - Commit: `[BE-01] Add auth register endpoint`
-- File: snake_case cho backend, kebab-case cho frontend components
+- File path convention: **App Router** → `app/` directory (không dùng `pages/`)
+- Components: `components/[feature]/ComponentName.tsx` (PascalCase)
+
+### Password Validation (BE-01)
+- Min length: 8 chars
+- Max length: 128 chars
+- Phase 1: không yêu cầu complexity (uppercase/lowercase/special char)
+- Phase 2: có thể thêm zxcvbn strength meter
 
 ---
 
 *Spec này được tạo dựa trên PRD v1.0 và UI Flow diagram của Team 09*  
-*Cập nhật lần cuối: 08/06/2026*
+*Reviewed bởi PM Agent + Senior Engineer Agent*  
+*Cập nhật lần cuối: 08/06/2026 (v1.1 — post-review)*
