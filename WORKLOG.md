@@ -177,3 +177,24 @@
 ---
 
 <!-- Decision tiếp theo thêm ở đây, mới nhất ở dưới cùng -->
+
+---
+
+## [2026-06-08] — Đồng bộ hóa cấu trúc dự án theo template ai20k-agent-template
+
+**Context:** Dự án bước vào Sprint 1, cần thiết lập một cấu trúc thư mục chuẩn hóa và đầy đủ thành phần theo yêu cầu của BTC AI20K Build Phase (bao gồm FastAPI backend, LangGraph agent, Docker, CI/CD workflow, tài liệu hướng dẫn và bộ unit test).
+
+**Options:**
+- Tự dựng cấu trúc và các cấu hình Docker/CI/CD thủ công: Mất nhiều thời gian và có nguy cơ bỏ sót các deliverables bắt buộc của BTC.
+- Sao chép cấu trúc và mã nguồn mẫu hữu ích từ template chính thức `ai20k-agent-template`: Nhanh chóng, chuẩn hóa, đầy đủ công cụ kiểm thử và tài liệu của chương trình.
+
+**Decision:** Thực hiện clone và sao chép cấu trúc từ template chính thức.
+- **Source & Tests:** Sao chép `src/` (FastAPI + LangGraph skeleton) và `tests/` (unit tests mẫu), sửa lỗi tương thích async fixture bằng cách cấu hình `pytest.ini`.
+- **DevOps:** Sao chép `Dockerfile`, `docker-compose.yml`, `Makefile`, `.dockerignore`, `ruff.toml` và `.github/workflows/ci.yml`.
+- **Tài liệu & Đánh giá:** Sao chép `ARCHITECTURE.md`, `README_boilerplate.md`, `eval/`, `presentation/` và `docs/guide/`.
+- **Sáp nhập cấu hình:** Thực hiện merge nội dung `.env`, `.env.example`, và `.gitignore` từ template vào dự án hiện tại để đảm bảo giữ nguyên mã khóa AI logging được BTC cấu hình riêng trước đó.
+
+**Owner:** Antigravity & minhhai203
+
+**Status:** Active
+
