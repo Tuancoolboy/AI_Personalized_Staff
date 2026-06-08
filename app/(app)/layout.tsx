@@ -1,47 +1,94 @@
-// Layout cho khu vực cần đăng nhập. Middleware đã chặn user chưa login,
+// Layout cho khu vực cần đăng nhập. Proxy đã chặn user chưa login,
 // nhưng vẫn double-check ở server để an toàn + render nav có user info.
+// Hỗ trợ demo mode khi Supabase chưa cấu hình.
 
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { getCurrentUser } from "@/lib/supabase/server";
+import {
+  DEMO_SESSION_COOKIE,
+  isSupabaseConfigured,
+} from "@/lib/supabase/is-configured";
 import { AppNavLogoutButton } from "@/components/app-nav-logout-button";
+
+const NAV_ITEMS = [
+  { href: "/lo-trinh", label: "Lộ trình" },
+  { href: "/tro-ly", label: "Trợ lý AI" },
+  { href: "/tien-bo", label: "Tiến bộ" },
+];
 
 export default async function AppLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const user = await getCurrentUser();
-  if (!user) {
-    redirect("/login");
+  const supabaseReady = isSupabaseConfigured();
+
+  let userEmail = "Demo User";
+  let isDemo = false;
+
+  if (supabaseReady) {
+    const user = await getCurrentUser();
+    if (!user) {
+      redirect("/login");
+    }
+    userEmail = user.email ?? "Người dùng";
+  } else {
+    const cookieStore = await cookies();
+    const hasDemoSession =
+      cookieStore.get(DEMO_SESSION_COOKIE)?.value === "true";
+    if (!hasDemoSession) {
+      redirect("/login");
+    }
+    isDemo = true;
   }
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <Link href="/lo-trinh" className="text-lg font-semibold tracking-tight">
-            AI Trợ Lý
+      {isDemo && (
+        <div className="bg-accent/95 text-accent-foreground">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-2 text-xs sm:text-sm">
+            <p>
+              <strong>Demo mode</strong> · Chưa cấu hình Supabase nên dữ liệu
+              không được lưu. Xem{" "}
+              <code className="rounded bg-accent-foreground/15 px-1.5 py-0.5">
+                docs/supabase-setup.md
+              </code>{" "}
+              để bật chế độ thật.
+            </p>
+          </div>
+        </div>
+      )}
+      <header className="border-b border-line bg-card/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Link href="/lo-trinh" className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand font-display text-lg font-extrabold text-brand-foreground">
+              A
+            </span>
+            <span className="font-display text-base font-bold tracking-tight text-ink">
+              AI Trợ Lý
+            </span>
           </Link>
-          <nav className="flex items-center gap-4 text-sm text-zinc-600">
-            <Link href="/lo-trinh" className="hover:text-zinc-900">
-              Lộ trình
-            </Link>
-            <Link href="/tro-ly" className="hover:text-zinc-900">
-              Trợ lý
-            </Link>
-            <Link href="/tien-bo" className="hover:text-zinc-900">
-              Tiến bộ
-            </Link>
-            <span className="text-zinc-300">|</span>
-            <span className="hidden text-xs text-zinc-500 sm:inline">
-              {user.email}
+          <nav className="flex items-center gap-1 sm:gap-2">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-ink-2 transition hover:bg-brand-soft hover:text-brand"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <span className="mx-1 hidden text-line sm:inline">|</span>
+            <span className="hidden text-xs text-ink-3 sm:inline">
+              {userEmail}
             </span>
             <AppNavLogoutButton />
           </nav>
         </div>
       </header>
-      <main className="flex-1 bg-zinc-50">{children}</main>
+      <main className="flex-1">{children}</main>
     </div>
   );
 }

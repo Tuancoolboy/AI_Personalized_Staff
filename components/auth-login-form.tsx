@@ -4,6 +4,10 @@ import { useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import {
+  DEMO_SESSION_COOKIE,
+  isSupabaseConfigured,
+} from "@/lib/supabase/is-configured";
 
 export function AuthLoginForm() {
   const router = useRouter();
@@ -21,17 +25,37 @@ export function AuthLoginForm() {
     const email = String(formData.get("email") ?? "").trim();
     const password = String(formData.get("password") ?? "");
 
-    const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-
-    if (error) {
-      setStatus("error");
-      setErrorMessage("Email hoặc mật khẩu sai.");
+    // Demo mode: chưa cấu hình Supabase → set cookie + redirect, bypass auth thật.
+    if (!isSupabaseConfigured()) {
+      document.cookie = `${DEMO_SESSION_COOKIE}=true; path=/; max-age=86400; SameSite=Lax`;
+      router.push(nextPath);
+      router.refresh();
       return;
     }
 
-    router.push(nextPath);
-    router.refresh();
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        setStatus("error");
+        setErrorMessage("Email hoặc mật khẩu sai.");
+        return;
+      }
+
+      router.push(nextPath);
+      router.refresh();
+    } catch (err) {
+      setStatus("error");
+      const message = err instanceof Error ? err.message : "";
+      if (message.includes("URL") || message.includes("API key")) {
+        setErrorMessage(
+          "Hệ thống chưa cấu hình Supabase. Vui lòng điền keys vào .env.local — xem docs/supabase-setup.md.",
+        );
+      } else {
+        setErrorMessage("Lỗi hệ thống. Vui lòng thử lại sau.");
+      }
+    }
   }
 
   return (

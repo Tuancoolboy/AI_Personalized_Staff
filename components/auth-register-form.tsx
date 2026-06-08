@@ -4,6 +4,10 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import {
+  DEMO_SESSION_COOKIE,
+  isSupabaseConfigured,
+} from "@/lib/supabase/is-configured";
 
 export function AuthRegisterForm() {
   const router = useRouter();
@@ -27,22 +31,42 @@ export function AuthRegisterForm() {
       return;
     }
 
-    const supabase = createSupabaseBrowserClient();
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    // Demo mode: chưa cấu hình Supabase → set cookie + redirect.
+    if (!isSupabaseConfigured()) {
+      document.cookie = `${DEMO_SESSION_COOKIE}=true; path=/; max-age=86400; SameSite=Lax`;
+      router.push("/onboarding");
+      router.refresh();
+      return;
+    }
 
-    if (error) {
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data, error } = await supabase.auth.signUp({ email, password });
+
+      if (error) {
+        setStatus("error");
+        setErrorMessage(error.message ?? "Không tạo được tài khoản, thử lại sau.");
+        return;
+      }
+
+      if (!data.session) {
+        setStatus("success");
+        return;
+      }
+
+      router.push("/onboarding");
+      router.refresh();
+    } catch (err) {
       setStatus("error");
-      setErrorMessage(error.message ?? "Không tạo được tài khoản, thử lại sau.");
-      return;
+      const message = err instanceof Error ? err.message : "";
+      if (message.includes("URL") || message.includes("API key")) {
+        setErrorMessage(
+          "Hệ thống chưa cấu hình Supabase. Vui lòng điền keys vào .env.local — xem docs/supabase-setup.md.",
+        );
+      } else {
+        setErrorMessage("Lỗi hệ thống. Vui lòng thử lại sau.");
+      }
     }
-
-    if (!data.session) {
-      setStatus("success");
-      return;
-    }
-
-    router.push("/onboarding");
-    router.refresh();
   }
 
   if (status === "success") {
