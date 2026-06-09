@@ -27,6 +27,18 @@ export default function LoginPage() {
       >
         <AuthLoginForm />
       </Suspense>
+      <div className="rounded-xl border border-accent/30 bg-accent/10 p-3 text-xs text-ink-2">
+        <p className="font-semibold text-accent">Demo nhanh — chọn vai trò:</p>
+        <p className="mt-1">
+          • <code className="font-mono">nhanvien@congty.vn</code> → trải nghiệm
+          như nhân viên
+        </p>
+        <p>
+          • <code className="font-mono">quanly@congty.vn</code> → xem dashboard
+          quản lý đội
+        </p>
+        <p className="mt-1 text-ink-3">Mật khẩu bất kỳ.</p>
+      </div>
     </div>
   );
 }

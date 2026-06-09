@@ -12,6 +12,7 @@ const PROTECTED_PREFIXES = [
   "/tro-ly",
   "/kiem-tra",
   "/tien-bo",
+  "/quan-ly",
 ];
 
 export async function proxy(request: NextRequest) {

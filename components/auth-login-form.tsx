@@ -6,6 +6,8 @@ import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import {
   DEMO_SESSION_COOKIE,
+  DEMO_USER_TYPE_COOKIE,
+  detectUserTypeFromEmail,
   isSupabaseConfigured,
 } from "@/lib/supabase/is-configured";
 
@@ -27,8 +29,12 @@ export function AuthLoginForm() {
 
     // Demo mode: chưa cấu hình Supabase → set cookie + redirect, bypass auth thật.
     if (!isSupabaseConfigured()) {
+      const userType = detectUserTypeFromEmail(email);
       document.cookie = `${DEMO_SESSION_COOKIE}=true; path=/; max-age=86400; SameSite=Lax`;
-      router.push(nextPath);
+      document.cookie = `${DEMO_USER_TYPE_COOKIE}=${userType}; path=/; max-age=86400; SameSite=Lax`;
+      // Manager bỏ qua onboarding → vào thẳng dashboard
+      const redirect = userType === "manager" ? "/quan-ly" : nextPath;
+      router.push(redirect);
       router.refresh();
       return;
     }
