@@ -198,3 +198,113 @@
 
 **Status:** Active
 
+---
+
+## [2026-06-08] — Chốt tech stack: Next.js 16 + Tailwind v4 + Supabase + OpenAI
+
+**Context:** Sprint 1 chốt MVP feature scope nhưng tech stack chưa thành artifact riêng. Bắt đầu Sprint 2 phải có stack rõ ràng trước khi scaffold.
+
+**Options:**
+- Next.js 14/15 (App Router): training data ổn, ít breaking changes.
+- **Next.js 16 (App Router):** mới release, có breaking changes (`middleware` rename `proxy`, Turbopack default) nhưng đi cùng template `create-next-app` mới nhất, deploy Vercel tối ưu.
+- React + Vite SPA: nhanh nhưng không có SSR cho landing SEO + không có Route Handler tiện cho /api/chat.
+- Astro: nice cho landing nhưng phức tạp cho /quan-ly dashboard.
+
+**Decision:** **Next.js 16.2.7** vì đi cùng latest Vercel template, hỗ trợ Tailwind v4 sẵn, và ta có thể đọc docs offline trong `node_modules/next/dist/docs/` để verify từng API mới.
+
+**Owner:** Lucas (đã scaffold)
+
+**Status:** Active
+
+---
+
+## [2026-06-08] — Storage: Supabase + RLS · LLM: OpenAI gpt-4o-mini
+
+**Context:** Cần storage cho user data (profiles, progress, time logs, quiz results, chat usage) + LLM cho /tro-ly tutor.
+
+**Options:**
+- Storage: Supabase / Firebase / PlanetScale + tự code auth.
+- LLM: OpenAI / Anthropic Claude / Google Gemini / self-host Llama.
+
+**Decision:**
+- **Supabase** vì có Postgres + Auth + RLS built-in, free tier đủ cho MVP, schema viết SQL chuẩn dễ migrate sau. Schema 6 bảng trong `supabase/migrations/0001_init.sql`, RLS strict (`auth.uid() = user_id`).
+- **OpenAI gpt-4o-mini** vì giá ~22.000đ/người/tháng đáp ứng biên gộp ghế nền 100k/user. (CLAUDE.md §11 chốt rate-limit 30 lượt/ngày/user.)
+
+**Owner:** Lucas (đã wire schema)
+
+**Status:** Active
+
+---
+
+## [2026-06-09] — Demo mode (localStorage fallback) cho lúc chưa có Supabase + OpenAI
+
+**Context:** Khi demo thầy hoặc test local, không phải lúc nào cũng có Supabase project setup sẵn. App phải dùng được luôn.
+
+**Options:**
+- Bắt thầy/teammate tự setup Supabase project trước khi xem demo (~15 phút).
+- Mock toàn bộ backend bằng JSON file (nặng, mất ý nghĩa demo).
+- **Detect env thiếu → tự fall back sang localStorage** (cho user-scoped data) + canned responses (cho /tro-ly).
+
+**Decision:** Option 3. Logic:
+- `lib/supabase/is-configured.ts` check `NEXT_PUBLIC_SUPABASE_URL` + `_ANON_KEY` có không.
+- Thiếu → set cookie `ai_troly_demo_session` + dùng `lib/demo-storage.ts` (localStorage wrapper).
+- `/tro-ly` thiếu OpenAI key → dùng `lib/tro-ly-canned-responses.ts` (canned answer theo regex match câu hỏi + role).
+- Banner cam ở đầu `(app)/layout` báo user biết đang ở demo mode.
+
+Khi env có sẵn → code tự nhận biết và dùng real backend, không cần thay code.
+
+**Owner:** Lucas
+
+**Status:** Active
+
+**Risk note:** Tech debt khi launch real — phải đảm bảo demo paths không bị users tìm thấy ở production. Phương án: assert env trong CI/CD pipeline trước deploy production.
+
+---
+
+## [2026-06-09] — Charts dùng recharts (cho dashboard manager)
+
+**Context:** `/quan-ly` dashboard cần 3 biểu đồ (bar theo phòng ban, donut trạng thái, line trend 6 tuần).
+
+**Options:**
+- **recharts:** React-friendly, ~92KB gzip, declarative JSX.
+- chart.js + react-chartjs-2: như prototype HTML, ~67KB gzip nhưng imperative API.
+- nivo / visx: feature-rich nhưng nặng (>200KB).
+- Custom SVG: 0 dep nhưng code phức tạp + maintain khó.
+
+**Decision:** **recharts** vì idiomatic React, dễ maintain, performance OK với 12 nhân viên data.
+
+**Owner:** Lucas
+
+**Status:** Active
+
+---
+
+## [2026-06-09] — Role detection cho demo: email pattern matching
+
+**Context:** Demo mode không có database để query `user_type`. Phải biết user là nhân viên hay quản lý ngay khi login.
+
+**Options:**
+- Hỏi user "Bạn là ai?" sau khi login (thêm 1 màn hình).
+- Set `userType` cố định trong cookie test, dev tự đổi.
+- **Detect qua email pattern** (`quanly@`, `manager@`, `hr@`, `admin@`, `truongphong`).
+
+**Decision:** Option 3 — UX gọn nhất cho demo. Khi có Supabase thật → query `profiles.user_type` (TODO marker đã ghi trong `(app)/layout.tsx`).
+
+**Owner:** Lucas
+
+**Status:** Active
+
+---
+
+## [2026-06-09] — File middleware.ts rename sang proxy.ts (Next 16)
+
+**Context:** Khi chạy `npm run dev` thấy warning:
+> The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+**Decision:** Rename file + đổi function name. Đã đọc `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md` xác nhận API signature giống hệt. Chỉ đổi tên file + tên function.
+
+**Owner:** Lucas
+
+**Status:** Active
+
+**Bài học:** Tin docs offline trong `node_modules/next/dist/docs/` thay vì training data Claude khi gặp Next 16 API. AGENTS.md đầu repo đã nhắc.

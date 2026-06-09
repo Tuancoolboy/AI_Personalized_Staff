@@ -117,3 +117,60 @@ Khó nhất là cập nhật từ AI20K-089 sang AI20K-083 mà không làm docs 
 ---
 
 <!-- Sprint tiếp theo sẽ thêm entry mới ở đây, theo cùng format trên -->
+
+---
+
+## Sprint 2 — Scaffold MVP web app (08/06/2026 - 09/06/2026)
+
+### Mục tiêu tuần
+
+Chuyển từ phase plan sang phase code: scaffold Next.js app, ship full MVP feature set chạy được local (không phụ thuộc Supabase/OpenAI infra), sẵn sàng demo và wire-up backend ở sprint sau.
+
+### Đã hoàn thành
+
+1. **Tech stack chốt:** Next.js 16 (App Router) + React 19 + Tailwind v4 + shadcn/ui + recharts + Supabase + OpenAI. Đã ghi `docs/tech-stack.md`.
+2. **Init Next.js** trong path có dấu tiếng Việt (workaround: subfolder rồi move).
+3. **Landing page `/`** thu lead — hero + 3 trụ cột + form email → `/api/leads`.
+4. **Auth** với Supabase Auth + **demo mode** bypass khi chưa cấu hình env (login với email bất kỳ).
+5. **Onboarding 4 bước:** chọn vai trò → trang giải thích lý do làm test → 6 câu assessment (likert + multi-chip) → kết quả với ring score 0-5 + breakdown lộ trình. User trên 5 điểm auto skip 2 module nhập môn.
+6. **/lo-trinh:** hero progress ring + 3 starter prompts (button Copy) + 4 công cụ AI + 6 module timeline với modal chi tiết + đánh dấu hoàn thành.
+7. **/tro-ly chat AI:** suggestion chips theo role + canned responses thông minh + safety check khi paste data nhạy cảm (số điện thoại, tài khoản).
+8. **/kiem-tra:** quiz 3 câu tình huống × 4 role + feedback xanh/đỏ + ring score kết quả.
+9. **/tien-bo:** hero tổng giờ tiết kiệm + 3 stat cards + ghi nhật ký 1-chạm (chip 0.5h/1h/2h/4h) + slider hữu ích + log history.
+10. **Manager mode:** detect qua email pattern (quanly@, manager@, hr@, admin@) → bypass onboarding → `/quan-ly` dashboard với 4 stat cards + bar/donut/line charts (recharts) + leaderboard top 6. `/quan-ly/nhan-vien` với filter chip theo phòng ban + modal thêm nhân viên.
+11. **Schema Supabase** (`supabase/migrations/0001_init.sql`): 6 bảng (profiles, module_progress, quiz_results, time_logs, chat_usage, leads) + RLS policies idempotent. Đã validate syntax bằng pg-query-emscripten.
+12. **Design system:** warm cream `#FAF6EF` + deep forest green `#15463B` + terracotta `#DB6E4C`. Font Bricolage Grotesque (display) + Be Vietnam Pro (body). Tham khảo prototype HTML.
+
+### Vấn đề khó nhất tuần
+
+**Next.js 16 breaking changes** so với training data của Claude:
+- `middleware.ts` deprecated → đổi sang `proxy.ts` + export `proxy(request)` (đọc `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md` để verify).
+- `useSearchParams()` cần wrap Suspense boundary cho client component.
+- `@tailwindcss/postcss` thay cho `tailwind.config.js` của v3.
+- Path có dấu tiếng Việt làm `npx create-next-app .` fail vì npm name validation.
+
+Đã workaround từng cái + ghi trong `docs/tech-stack.md`.
+
+### AI tools đã dùng
+
+| Tool | Mục đích | Ghi chú |
+|---|---|---|
+| Claude Code | Scaffold app, viết toàn bộ component, debug Next 16 breaking changes | Hiệu quả khi có CLAUDE.md định hướng rõ. Mỗi phase test ≥2 lần qua Chrome MCP. |
+| Chrome MCP (claude-in-chrome) | Verify UI thực tế sau mỗi phase: screenshot landing → onboarding → lo-trinh → tro-ly → kiem-tra → tien-bo → quan-ly | Catch được bug event.currentTarget null sau await (React 19 sync nullify), CSS variables không apply do Turbopack cache, login form stuck "Đang đăng nhập..." khi env thiếu. |
+| pg-query-emscripten (Postgres parser) | Validate syntax SQL migration trước khi commit | Parse 45 statements clean — 6 CREATE TABLE / 6 ALTER ENABLE RLS / 13 CREATE POLICY |
+
+### Bài học tuần
+
+- **Tự test ≥2 lần qua browser sau mỗi phase** giúp catch bug client-only (cookie blocked, HMR stale, layout vỡ mobile) mà build pass không thấy.
+- **Demo mode** (localStorage fallback khi env thiếu) cực kỳ giá trị — cho phép demo full flow cho thầy mà chưa cần setup Supabase project. Sau này wire-up backend chỉ cần điền env, không phải viết lại logic.
+- **Next 16 chưa quen** — phải đọc `node_modules/next/dist/docs/` trước khi viết Next API mới thay vì tin training data.
+- **Path có dấu tiếng Việt** gây nhiều bug bất ngờ (npm name, Windows resize_window) — chú ý khi onboard thành viên mới về repo này.
+
+### Plan Sprint 3
+
+1. Setup Supabase project chính thức (team account) + chạy migration `0001_init.sql`.
+2. Wire-up `/api/chat` real với OpenAI `gpt-4o-mini` + rate-limit 30/ngày qua bảng `chat_usage`.
+3. Replace localStorage paths bằng Supabase query (Server Components đọc qua RLS).
+4. Deploy Vercel preview + smoke test full flow production.
+5. Bổ sung 1 vai trò "Khác" (theo CLAUDE.md §7) nếu thầy thấy cần.
+6. Content review: cùng Tuancoolboy rà nội dung 24 module + 12 quiz để chốt giọng văn.

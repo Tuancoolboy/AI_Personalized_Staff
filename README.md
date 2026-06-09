@@ -262,3 +262,53 @@ Sau đó điền API keys cá nhân và các biến môi trường cần thiết
 - `JOURNAL.md`: ghi theo sprint/tuần và theo ngày khi có mốc quan trọng.
 - `WORKLOG.md`: ghi decision log; không xóa lịch sử, chỉ đánh dấu `Superseded` khi quyết định cũ bị thay thế.
 - `docs/`: lưu tài liệu tóm tắt, kế hoạch, user research, wireframe notes và handoff cho team.
+
+---
+
+## MVP Code — Sprint 2 (07/06/2026 – 09/06/2026)
+
+Code MVP web app được scaffold tại root repo này. Xem `package.json`, `app/`, `components/`, `lib/`.
+
+**Tech stack đã chốt:**
+
+- **Framework:** Next.js 16.2.7 (App Router) · React 19 · TypeScript
+- **UI:** Tailwind CSS v4 · shadcn/ui · Bricolage Grotesque + Be Vietnam Pro
+- **Charts:** recharts (dashboard quản lý)
+- **Backend:** Supabase (Postgres + Auth + RLS) — schema sẵn sàng trong `supabase/migrations/`
+- **LLM tutor:** OpenAI `gpt-4o-mini` (sẽ wire-up khi có key — hiện dùng canned responses cho demo)
+- **Deploy target:** Vercel
+
+**Tính năng đã ship:**
+
+| Trang | Mô tả | Vai trò |
+|---|---|---|
+| `/` | Landing page thu lead (pre-launch) | Public |
+| `/login` · `/register` | Auth Supabase (có demo mode bypass) | Public |
+| `/onboarding` | Flow 4 bước: chọn vai trò → giải thích test → 6 câu assessment → kết quả với ring score | Nhân viên |
+| `/lo-trinh` | Hero ring progress + 3 starter prompts (Copy button) + 4 công cụ AI + 6 module timeline với modal | Nhân viên |
+| `/tro-ly` | Chat AI với canned responses theo role + safety check + suggestion chips | Nhân viên |
+| `/kiem-tra/[roleId]` | Quiz 3 câu tình huống + feedback xanh/đỏ + ring score | Nhân viên |
+| `/tien-bo` | Tổng giờ tiết kiệm + 3 stat cards + ghi nhật ký 1-chạm + log history | Nhân viên |
+| `/quan-ly` | Dashboard team: 4 stat cards + bar/donut/line charts + leaderboard top 6 | Quản lý |
+| `/quan-ly/nhan-vien` | Bảng full 12 nhân viên + filter theo phòng ban + thêm/import | Quản lý |
+
+**Demo mode:** Khi `.env.local` chưa có Supabase keys → app chạy full bằng localStorage. Login email `nhanvien@congty.vn` → nhân viên · `quanly@congty.vn` → quản lý. Banner cam nhắc đang ở demo.
+
+**Tài liệu MVP:**
+
+- `CLAUDE.md` — định hướng GĐ1, persona, schema, system prompt, KPI
+- `docs/tech-stack.md` — quyết định tech stack
+- `docs/user-journey.md` — persona + user journey + MVP features
+- `docs/demo-plan.md` — kịch bản demo + demo accounts
+- `docs/supabase-setup.md` — hướng dẫn tạo Supabase project + chạy migration
+- `docs/tuan-1-deploy-checklist.md` — checklist deploy Vercel + Supabase
+
+**Setup nhanh:**
+
+```bash
+npm install
+cp .env.example .env.local   # điền Supabase keys (xem docs/supabase-setup.md)
+npm run dev                  # http://localhost:3000
+```
+
+Hoặc bỏ qua bước `.env.local` → app chạy demo mode bằng localStorage.
