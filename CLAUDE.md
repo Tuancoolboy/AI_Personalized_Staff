@@ -17,11 +17,12 @@ Nhân viên SME (kinh doanh, kế toán, marketing, vận hành) muốn dùng AI
 > Giúp **mọi nhân viên tự dùng được AI vào đúng công việc của mình ngay trong tuần đầu** — bằng lộ trình cá nhân hóa theo vai trò + trợ lý AI giải thích bằng ví dụ thực tế — thay cho khóa đào tạo tập trung đắt đỏ, chung chung, không đo được.
 
 ### Trạng thái hiện tại
-- ✔ Đã có **prototype 8 màn hình** (đã nối LLM thật) — tham khảo, KHÔNG dùng lại code.
+- ✔ Đã có **UI demo end-to-end** trong Next.js 16.2.7: landing, auth, onboarding, lộ trình, trợ lý chat demo, tiến bộ, quiz, dashboard quản lý demo.
 - ✔ Đã **phỏng vấn khách hàng** và xác nhận hướng đi.
 - ✔ Đã có **Business Model Canvas + unit economics**.
-- ✔ **Next.js 14+ + Tailwind + TypeScript đã init** (App Router, không dùng src/).
-- ◻ Bước tiếp: build Landing page + Setup Supabase + Auth (tuần 1).
+- ✔ **Next.js 16.2.7 + React 19 + Tailwind v4 + shadcn/ui** đang là stack thật của repo.
+- ✔ Demo mode chạy không cần Supabase env: auth/app state dùng cookie + localStorage.
+- ◻ Bước tiếp: deploy Vercel demo, smoke test production, sau đó mới cấu hình Supabase/OpenAI thật nếu cần persistence/AI thật.
 
 ---
 
@@ -34,7 +35,9 @@ Ba trụ cột Giai đoạn 1:
 2. **Trợ lý AI gia sư** — chat hỏi đáp, trả lời bằng ví dụ từ đúng nghề người học.
 3. **Bằng chứng tiến bộ** — bài kiểm tra tình huống + nhật ký "tiết kiệm bao nhiêu giờ".
 
-Đối tượng dùng GĐ1: **nhân viên cá nhân** (persona P1). Quản lý/HR/chủ DN (P2/P3) là GĐ2–3 — **không build dashboard quản lý ở GĐ1**.
+Đối tượng dùng GĐ1: **nhân viên cá nhân** (persona P1). Quản lý/HR/chủ DN (P2/P3) là GĐ2–3.
+
+> Lưu ý trạng thái repo: hiện đã có `/quan-ly` và `/quan-ly/nhan-vien` dưới dạng **demo/prototype** để trình bày năng lực dashboard. Không mở rộng thành sản phẩm quản lý đầy đủ nếu chưa có spec GĐ2.
 
 ---
 
@@ -374,21 +377,27 @@ KHÔNG code các thứ sau (chỉ để `// TODO: Giai đoạn 2/3` nếu cần 
 
 ## 15. Quy ước làm việc với Claude Code
 
-### Thứ tự build (5 tuần)
+### Trạng thái build/deploy hiện tại
 
-> **Ưu tiên tuần 1: ship Landing page lên Vercel để thu lead NGAY**, song song setup nền tảng. App `(app)` build sau.
+> **Ưu tiên hiện tại: deploy demo UI đã có lên Vercel và smoke test toàn luồng.**
 
-1. **Tuần 1 — Landing live + nền tảng:**
-   - Init Next.js + Tailwind + shadcn. ✔ (đã xong)
-   - Build **Landing page `/`** (copy value prop, form email → `/api/leads`) → **deploy Vercel ngay** → bắt đầu chạy thu lead.
-   - Setup Supabase project + chạy migration `0001_init.sql` (bảng `leads` hoạt động trước, các bảng khác sẵn sàng).
-   - Setup Supabase Auth (login/register UI có thể chưa hoàn chỉnh — chỉ cần đăng nhập được).
-2. **Tuần 2:** Onboarding (chọn vai trò) + `roles.ts` đầy đủ 5 vai trò + middleware auth bảo vệ khu `(app)`.
-3. **Tuần 3:** Lộ trình `/lo-trinh` + đánh dấu hoàn thành.
-4. **Tuần 4:** Trợ lý AI `/tro-ly` + rate-limit (30 lượt/ngày) + cache + model `gpt-4o-mini`.
-5. **Tuần 5:** Kiểm tra `/kiem-tra` + Nhật ký `/tien-bo` + polish + deploy production.
+Đã có:
+1. Landing `/` + `/api/leads`.
+2. Auth demo `/login`, `/register`.
+3. App protected routes: `/onboarding`, `/lo-trinh`, `/tro-ly`, `/tien-bo`, `/kiem-tra/[roleId]`.
+4. Manager demo: `/quan-ly`, `/quan-ly/nhan-vien`.
+5. Local UI/UX skill committed tại `.codex/skills/ui-ux-pro-max-skill-main`.
 
-**Nguyên tắc deploy:** mỗi push lên `main` tự động deploy Vercel. Landing live xuyên suốt 5 tuần để thu lead, không chờ app hoàn chỉnh.
+Đường deploy hiện tại:
+- Repo chính/team: `AI20K-Build-Cohort-2/C2-App-009`, branch làm việc `feat/tuan`, PR target `develop`.
+- Repo mirror Vercel Hobby: `Tuancoolboy/AI_Personalized_Staff`, branch deploy `main`.
+- Lệnh mirror deploy: `git push vercel-demo feat/tuan:main`.
+- Vercel preset: **Next.js**, root `./`, env để trống để chạy demo mode trước.
+
+Chưa bật mặc định:
+- Supabase persistence thật.
+- OpenAI chat thật.
+- Dashboard quản lý GĐ2 đầy đủ.
 
 ### Code style
 - **Path:** kebab-case không dấu (`/lo-trinh`, `/tro-ly`).
@@ -413,7 +422,9 @@ KHÔNG code các thứ sau (chỉ để `// TODO: Giai đoạn 2/3` nếu cần 
   3. Làm test → ghi nhật ký → thấy tổng giờ cập nhật.
 
 ### Check sau khi tạo/sửa code
-- Chạy `npm run build` → KHÔNG có lỗi TypeScript / lỗi build.
+- Dùng Node 20+ để build Next.js 16. Máy local hiện có Node 18, nên `npm run build` sẽ bị chặn.
+- Trong môi trường hiện tại có thể verify bằng:
+  `npx -y -p node@20 node node_modules/next/dist/bin/next build`
 - Chạy `npm run lint` → không có error (warning chấp nhận được).
 
 ---
@@ -427,4 +438,4 @@ OPENAI_API_KEY=                # chỉ dùng server-side, KHÔNG để lộ clie
 OPENAI_MODEL=gpt-4o-mini       # default model cho trợ lý
 RATE_LIMIT_PER_DAY=30          # số lượt chat tối đa/user/ngày
 ```
-Cấu hình các biến này trên Vercel dashboard khi deploy. Tạo `.env.example` (commit được) làm template.
+Demo deploy đầu tiên có thể để trống env để bật demo mode. Chỉ cấu hình các biến này trên Vercel dashboard khi muốn bật Supabase/OpenAI thật. Tạo `.env.example` (commit được) làm template.

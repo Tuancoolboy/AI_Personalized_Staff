@@ -90,7 +90,7 @@ Detect tự động qua email pattern. Khi có Supabase thật → load `profile
 
 - "Demo bằng localStorage — chạy không cần backend"
 - "Đã sẵn sàng wire-up Supabase + OpenAI khi có infra"
-- "Tuần tới: deploy Vercel + Supabase project + chạy migration đầy đủ"
+- "Bước hiện tại: deploy Vercel demo mode trước; Supabase/OpenAI thật bật sau khi cần persistence hoặc AI thật"
 
 ## Seed data
 
@@ -101,9 +101,11 @@ Detect tự động qua email pattern. Khi có Supabase thật → load `profile
 
 ## Public URL plan
 
-- **Hiện tại:** chỉ chạy local `localhost:3000`
-- **Sprint 3:** deploy Vercel preview branch `feat/mvp-tuan-2` → URL `c2-app-009-git-feat-mvp-*.vercel.app`
-- **Sprint 4:** production domain `aitroly.vercel.app` hoặc custom domain team
+- **Hiện tại:** deploy demo qua Vercel bằng repo mirror cá nhân `Tuancoolboy/AI_Personalized_Staff`, branch `main`.
+- **Source team:** repo chính `AI20K-Build-Cohort-2/C2-App-009`, branch làm việc `feat/tuan`, PR target `develop`.
+- **Cập nhật mirror:** chạy `git push vercel-demo feat/tuan:main` từ folder project hiện tại.
+- **Vercel config:** preset Next.js, root `./`, để trống Environment Variables cho demo mode.
+- **Production domain:** dùng domain Vercel mặc định trước; custom domain quyết định sau.
 
 ## Risk khi demo
 
@@ -118,6 +120,6 @@ Detect tự động qua email pattern. Khi có Supabase thật → load `profile
 ## Backup demo
 
 Nếu localhost chết:
-- Đã commit code lên branch `feat/mvp-tuan-2` repo `AI20K-Build-Cohort-2/C2-App-009`
-- Có thể show GitHub PR + commit history thay thế
-- Screenshots all flows đã có trong file `docs/tuan-1-deploy-checklist.md` (sẽ bổ sung)
+- Dùng Vercel URL từ repo mirror `Tuancoolboy/AI_Personalized_Staff` nếu deploy đã xong.
+- Nếu Vercel chưa deploy xong, show branch `feat/tuan` trong repo `AI20K-Build-Cohort-2/C2-App-009`.
+- Dùng checklist smoke test trong `docs/tuan-1-deploy-checklist.md`.

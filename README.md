@@ -10,8 +10,26 @@
 
 ---
 
+## Trạng Thái Hiện Tại
+
+> Cập nhật 09/06/2026: repo đã có UI demo end-to-end bằng **Next.js 16.2.7**, không dùng Vite. Nguồn đúng mới nhất cho việc tiếp tục code là `docs/specs/PROJECT-CONTINUATION.md`.
+
+| Hạng mục | Trạng thái |
+|---|---|
+| UI demo | Đã có landing, auth, onboarding, lộ trình, trợ lý demo, tiến bộ, quiz, dashboard quản lý demo |
+| Deploy demo | Dùng Vercel preset **Next.js**, env để trống để chạy demo mode |
+| Repo team | `AI20K-Build-Cohort-2/C2-App-009`, branch làm việc `feat/tuan`, PR target `develop` |
+| Repo mirror Vercel | `Tuancoolboy/AI_Personalized_Staff`, branch deploy `main` |
+| Build local | Next.js 16 cần Node `>=20.9.0`; máy hiện tại Node 18 nên dùng lệnh Node 20 trong checklist |
+| Supabase/OpenAI thật | Chưa bắt buộc cho demo deploy; chỉ cấu hình khi cần persistence/AI thật |
+
+Các phần lịch sử bên dưới giữ lại để biết quá trình chọn đề và kế hoạch ban đầu. Khi có mâu thuẫn với trạng thái hiện tại, ưu tiên `AGENTS.md`, `CLAUDE.md`, `docs/specs/PROJECT-CONTINUATION.md`, và `package.json`.
+
+---
+
 ## Mục Lục
 
+- [Trạng Thái Hiện Tại](#trạng-thái-hiện-tại)
 - [Thông Tin Team](#thông-tin-team)
 - [Tiến Trình Chọn Đề Theo Ngày](#tiến-trình-chọn-đề-theo-ngày)
 - [Đề Tài Đã Chốt](#đề-tài-đã-chốt)
@@ -160,11 +178,11 @@ Nhân viên ở các phòng ban như kế toán, sales, marketing, vận hành t
 
 ### Tech stack định hướng
 
-- **Frontend:** TBD ngày 07/06, ưu tiên React nếu không có blocker.
-- **Backend:** TBD ngày 07/06, so sánh FastAPI và Node.js API trước khi scaffold.
-- **AI:** LLM tutor theo lesson context và role context.
-- **Data:** User, role, lesson, quiz, progress, team dashboard.
-- **Deployment:** Public URL để đáp ứng yêu cầu submission.
+- **Frontend:** Next.js 16.2.7 App Router + React 19 + TypeScript.
+- **UI:** Tailwind CSS v4 + shadcn/ui + Recharts cho dashboard demo.
+- **Backend/Data:** Supabase schema sẵn sàng, demo mode dùng cookie/localStorage khi chưa có env.
+- **AI:** Chat demo bằng canned responses; OpenAI thật bật sau khi có key và rate-limit.
+- **Deployment:** Vercel preset Next.js, demo deploy qua repo mirror cá nhân trước.
 
 ---
 
@@ -192,18 +210,18 @@ Nhân viên ở các phòng ban như kế toán, sales, marketing, vận hành t
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Frontend app | Chưa bắt đầu |
-| Backend/API | Chưa bắt đầu |
-| AI tutor flow | Chưa bắt đầu |
-| Assessment + dashboard | Chưa bắt đầu |
+| Frontend app | Đã có UI demo end-to-end |
+| Backend/API | Đã có `/api/leads` demo fallback; Supabase schema sẵn sàng |
+| AI tutor flow | Đã có chat demo bằng canned responses; OpenAI thật để sau |
+| Assessment + dashboard | Đã có quiz, tiến bộ cá nhân, dashboard quản lý demo |
 
 ### Sprint 3 — Test & Deploy
 
 | Hạng mục | Trạng thái |
 |---|---|
-| QA user flow | Chưa bắt đầu |
-| Demo data | Chưa bắt đầu |
-| Deployment public URL | Chưa bắt đầu |
+| QA user flow | Cần smoke test sau Vercel deploy |
+| Demo data | Đã có mock/demo data trong app |
+| Deployment public URL | Đang deploy qua mirror `Tuancoolboy/AI_Personalized_Staff` trên Vercel |
 
 ---
 
@@ -215,12 +233,18 @@ Nhân viên ở các phòng ban như kế toán, sales, marketing, vận hành t
 ├── JOURNAL.md
 ├── WORKLOG.md
 ├── .env.example
+├── AGENTS.md
+├── CLAUDE.md
+├── app/
+├── components/
+├── lib/
+├── supabase/
 ├── scripts/
 ├── docs/
 │   ├── AI20K-083-decision-and-plan.md
+│   ├── specs/
 │   └── Tóm tắt thông tin về bài tập để team nắm được.html
-├── src/                    ← sẽ thêm khi bắt đầu build MVP
-└── demo/                   ← sẽ thêm screenshots/video demo
+└── public/
 ```
 
 ---
@@ -254,7 +278,7 @@ bash scripts/setup_hooks.sh
 cp .env.example .env
 ```
 
-Sau đó điền API keys cá nhân và các biến môi trường cần thiết.
+Env chỉ bắt buộc khi bật Supabase/OpenAI thật. Demo mode có thể chạy không cần file env.
 
 ### 4. Quy ước cập nhật tài liệu
 
@@ -301,14 +325,21 @@ Code MVP web app được scaffold tại root repo này. Xem `package.json`, `ap
 - `docs/user-journey.md` — persona + user journey + MVP features
 - `docs/demo-plan.md` — kịch bản demo + demo accounts
 - `docs/supabase-setup.md` — hướng dẫn tạo Supabase project + chạy migration
-- `docs/tuan-1-deploy-checklist.md` — checklist deploy Vercel + Supabase
+- `docs/tuan-1-deploy-checklist.md` — checklist deploy Vercel demo mode
 
 **Setup nhanh:**
 
 ```bash
 npm install
-cp .env.example .env.local   # điền Supabase keys (xem docs/supabase-setup.md)
 npm run dev                  # http://localhost:3000
 ```
 
 Hoặc bỏ qua bước `.env.local` → app chạy demo mode bằng localStorage.
+
+**Deploy demo nhanh:**
+
+```bash
+git push vercel-demo feat/tuan:main
+```
+
+Trên Vercel import `Tuancoolboy/AI_Personalized_Staff`, chọn preset **Next.js**, root `./`, để trống Environment Variables cho demo deploy đầu tiên.

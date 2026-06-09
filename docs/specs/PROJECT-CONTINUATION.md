@@ -12,7 +12,9 @@
 - Supabase supports two modes:
   - **Demo mode:** when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are missing, auth/app flows use demo cookies and localStorage.
   - **Real mode:** when Supabase env vars exist, auth/session behavior should use Supabase.
-- `node_modules` is currently not present in the workspace. To verify locally, run `npm install` before `npm run build`.
+- Dependencies have been installed locally, but the machine's default Node is `18.20.8`.
+- Next.js 16 requires Node `>=20.9.0`. Local verification should use Node 20+, for example:
+  `npx -y -p node@20 node node_modules/next/dist/bin/next build`.
 
 ## Current UI Status
 
@@ -34,8 +36,9 @@ Known scope caveat: `CLAUDE.md` says manager dashboard belongs to Phase 2, but t
 
 1. **Deploy the existing UI to Vercel**
    - Keep Framework Preset as Next.js.
-   - Run `npm install` and `npm run build` locally when possible.
-   - Push to GitHub and import the repo in Vercel.
+   - Use the personal mirror repo `Tuancoolboy/AI_Personalized_Staff` for Vercel Hobby deploys when the team org repo cannot be imported.
+   - Keep the official team repo `AI20K-Build-Cohort-2/C2-App-009` as the source for team PRs.
+   - Push demo updates with `git push vercel-demo feat/tuan:main`.
 
 2. **Verify production demo flow**
    - Landing renders.
@@ -73,7 +76,7 @@ Known scope caveat: `CLAUDE.md` says manager dashboard belongs to Phase 2, but t
 - If changing Next.js APIs or conventions, read relevant docs under `node_modules/next/dist/docs/` when available. If missing, state that dependencies are not installed and inspect local patterns.
 - If implementing a spec from `docs/specs/`, update `docs/specs/notes/[SPEC-ID]-implementation-notes.html` according to `.agents/rules/spec-implementation-notes.md`.
 - If making an ad-hoc fix, add a change log entry below or create `docs/specs/notes/adhoc-[slug]-implementation-notes.html`.
-- For code changes, run `npm run build` after dependencies are installed. If dependencies are missing, record that verification is blocked by missing `node_modules`.
+- For code changes, run the build with Node 20+. On this machine, `npm run build` is blocked by Node 18, so use `npx -y -p node@20 node node_modules/next/dist/bin/next build` until Node 20 is installed as the default.
 
 ## Change Log
 
@@ -83,3 +86,4 @@ Use this table for ad-hoc changes that do not already have a dedicated implement
 |---|---|---|---|---|---|
 | 2026-06-09 | Create continuation source of truth and strengthen agent rules | `AGENTS.md`, `docs/specs/PROJECT-CONTINUATION.md` | Keep Next.js as the authoritative stack; require UI/UX skill reading before UI work; document current demo UI state | Docs-only diff review | Run `npm install` and `npm run build` before production deploy |
 | 2026-06-09 | Prepare demo UI deployment and PR to `develop` | `AGENTS.md`, `docs/specs/PROJECT-CONTINUATION.md`, `.codex/skills/ui-ux-pro-max-skill-main/**` | Deploy demo mode first via GitHub/Vercel UI; keep branch `feat/tuan`; include local UI/UX skill so future agents can follow `AGENTS.md` | `npm install` completed; `npm run build` blocked by local Node 18, then `npx -y -p node@20 node node_modules/next/dist/bin/next build` passed | Push `feat/tuan`, open PR into `develop`, then smoke test Vercel Preview |
+| 2026-06-09 | Correct outdated Markdown after Vercel mirror setup | `README.md`, `CLAUDE.md`, `docs/demo-plan.md`, `docs/tech-stack.md`, `docs/tuan-1-deploy-checklist.md`, `docs/specs/PROJECT-CONTINUATION.md` | Treat current UI demo and personal Vercel mirror as the active deploy path; keep Supabase setup optional for persistence | Docs-only review; no app code changed | Commit and push docs fix to `feat/tuan`; mirror to `vercel-demo` if needed |

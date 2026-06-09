@@ -15,8 +15,8 @@
 | **Charts** | recharts | React-friendly, gọn (~92KB gzip). Dùng cho `/quan-ly` dashboard: BarChart / PieChart / LineChart. |
 | **Auth + DB** | Supabase (Postgres + Auth + RLS) qua `@supabase/ssr` | Free tier đủ cho MVP. Schema 6 bảng trong `supabase/migrations/0001_init.sql`. RLS strict: user chỉ đọc dữ liệu của mình. |
 | **LLM tutor** | OpenAI `gpt-4o-mini` | Giá ~22.000đ/người/tháng đạt mức biên gộp ghế nền 100k/user. Demo mode đang dùng canned responses (`lib/tro-ly-canned-responses.ts`); switch sang real OpenAI khi có key. |
-| **Storage demo** | localStorage (`lib/demo-storage.ts`) | Khi chưa cấu hình Supabase → full app chạy local. Khi env có Supabase → fall back tự động sang DB thật. |
-| **Deploy** | Vercel | Free hobby tier đủ cho team, auto-preview mỗi PR |
+| **Storage demo** | localStorage (`lib/demo-storage.ts`) | Khi chưa cấu hình Supabase → full app chạy demo mode. Khi env có Supabase → chuyển dần sang DB thật theo từng API/flow. |
+| **Deploy** | Vercel | Preset Next.js. Demo deploy hiện dùng repo mirror cá nhân `Tuancoolboy/AI_Personalized_Staff` vì Vercel Hobby chưa import được repo private thuộc org. |
 
 ## Quyết định kèm theo
 
@@ -36,14 +36,14 @@
 | `lib/team-data.ts` | Mock 12 nhân viên + aggregation stats cho dashboard manager |
 | `supabase/migrations/0001_init.sql` | Schema 6 bảng + RLS policies (idempotent) |
 
-## Tuần tới (Sprint 3)
+## Việc tiếp theo
 
-- Wire-up real Supabase: chạy migration trên project Vercel hoặc local
-- Wire-up `/api/chat` thật với OpenAI `gpt-4o-mini` + rate-limit 30/ngày
-- Deploy Vercel + smoke test full flow production
-- Replace localStorage paths bằng Supabase query khi env có sẵn
+1. Deploy Vercel demo mode trước: preset Next.js, root `./`, để trống env.
+2. Smoke test landing, lead form, employee flow, manager flow trên Vercel URL.
+3. Chỉ cấu hình Supabase khi cần persistence thật: chạy migration rồi thêm env trên Vercel.
+4. Chỉ wire-up `/api/chat` OpenAI thật sau khi đã chốt key, rate-limit và logging an toàn.
 
 ## Open questions
 
-- Khi nào setup Supabase project chính thức (team account vs cá nhân Lucas)?
+- Khi nào setup Supabase project chính thức (team account hay cá nhân)?
 - OpenAI key dùng chung team hay mỗi người tự cấp?
